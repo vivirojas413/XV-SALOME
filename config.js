@@ -32,7 +32,9 @@ window.INVITACION = {
     mapaUrl: null      // opcional: enlace de Google Maps; si es null se busca la dirección
   },
 
-  /* ---------- Fiesta: tarjetas informativas ---------- */
+  /* ---------- Fiesta: tarjetas informativas ----------
+     null  = la tarjeta se muestra con "Información por confirmar"
+     false = la tarjeta no se muestra */
   vestuario: null,     // ej: "Formal. Te sugerimos evitar el color rosa, reservado para la quinceañera."
   notas: null,         // ej: "Llegada 30 minutos antes. Parqueadero disponible."
   lluviaDeSobres: {

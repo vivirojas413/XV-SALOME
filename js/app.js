@@ -3,6 +3,7 @@ import { iniciarParticulas } from './particulas.js';
 import { crearMusica } from './musica.js';
 import { fechaCorta } from './fecha.js';
 import { iniciarGaleria } from './galeria.js';
+import { iniciarEvento, iniciarFiesta, ocultarDependencias } from './evento.js';
 
 const CFG = window.INVITACION;
 const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -84,4 +85,7 @@ function iniciarSecciones() {
 
 /* ---------- Inicio ---------- */
 aplicarConfiguracion();
+ocultarDependencias();
+iniciarEvento(CFG);
+iniciarFiesta(CFG);
 const particulasPortada = iniciarParticulas(portada.querySelector('.particulas'));

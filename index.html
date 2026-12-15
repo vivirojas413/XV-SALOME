@@ -88,7 +88,102 @@
       </div>
     </section>
 
-    <!-- Las demás secciones se agregan por etapas (evento, RSVP, etc.) -->
+    <!-- ============ LA CELEBRACIÓN ============ -->
+    <section class="seccion seccion--rosa" id="evento" aria-labelledby="titulo-evento">
+      <div class="contenedor">
+        <div class="revelar encabezado">
+          <p class="sobretitulo">La celebración</p>
+          <h2 class="titulo-seccion" id="titulo-evento">Te espero</h2>
+        </div>
+
+        <div class="tarjeta tarjeta--evento revelar">
+          <div class="dato">
+            <svg class="dato__ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+            <h3 class="dato__titulo">Día</h3>
+            <p class="dato__valor" data-ev-fecha></p>
+            <p class="dato__valor dato__valor--sec" data-ev-hora></p>
+            <div class="agendar" data-agendar>
+              <button type="button" class="btn btn--oro btn--mediano" data-agendar-btn aria-expanded="false" aria-controls="menu-agendar">Agendar</button>
+              <div class="agendar__menu" id="menu-agendar" hidden>
+                <a class="btn btn--linea btn--mediano" data-agendar-google target="_blank" rel="noopener">Google Calendar</a>
+                <button type="button" class="btn btn--linea btn--mediano" data-agendar-ics>iPhone / Outlook (.ics)</button>
+              </div>
+            </div>
+            <p class="nota-pendiente" data-agendar-pendiente hidden>Podrás agendarlo cuando confirmemos la fecha y la hora.</p>
+          </div>
+
+          <span class="separador" aria-hidden="true"></span>
+
+          <div class="dato">
+            <svg class="dato__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-4 6 4v11M10 20v-5h4v5"/></svg>
+            <h3 class="dato__titulo">Lugar</h3>
+            <p class="dato__valor" data-ev-lugar></p>
+            <a class="btn btn--oro btn--mediano" href="#rsvp" data-requiere="rsvp">Confirmar asistencia</a>
+          </div>
+
+          <span class="separador" aria-hidden="true"></span>
+
+          <div class="dato">
+            <svg class="dato__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s7-6.4 7-11.5A7 7 0 0 0 5 9.5C5 14.6 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <h3 class="dato__titulo">Dirección</h3>
+            <p class="dato__valor" data-ev-direccion></p>
+            <a class="btn btn--linea btn--mediano" data-como-llegar target="_blank" rel="noopener">Cómo llegar</a>
+            <p class="nota-pendiente" data-mapa-pendiente hidden>El mapa estará disponible cuando confirmemos la dirección.</p>
+          </div>
+        </div>
+
+        <!-- Cuenta regresiva -->
+        <div class="cuenta revelar" data-cuenta aria-live="off">
+          <p class="sobretitulo">Faltan</p>
+          <div class="cuenta__grid" data-cuenta-grid hidden>
+            <div class="cuenta__caja"><span class="cuenta__num" data-c="dias">0</span><span class="cuenta__lbl">Días</span></div>
+            <div class="cuenta__caja"><span class="cuenta__num" data-c="horas">00</span><span class="cuenta__lbl">Horas</span></div>
+            <div class="cuenta__caja"><span class="cuenta__num" data-c="min">00</span><span class="cuenta__lbl">Minutos</span></div>
+            <div class="cuenta__caja"><span class="cuenta__num" data-c="seg">00</span><span class="cuenta__lbl">Segundos</span></div>
+          </div>
+          <p class="cuenta__mensaje" data-cuenta-mensaje hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LA FIESTA ============ -->
+    <section class="seccion" id="fiesta" aria-labelledby="titulo-fiesta">
+      <div class="contenedor">
+        <div class="revelar encabezado">
+          <p class="sobretitulo">Detalles</p>
+          <h2 class="titulo-seccion" id="titulo-fiesta">La fiesta</h2>
+          <p class="ayuda">Algunos detalles para tener en cuenta</p>
+        </div>
+        <div class="tarjetas revelar">
+          <article class="mini" data-requiere="canciones">
+            <svg class="dato__ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-musica"/></svg>
+            <h3 class="mini__titulo">Una canción</h3>
+            <p class="mini__texto">¿Qué canción no puede faltar?</p>
+            <a class="btn btn--oro btn--chico" href="#canciones">Sugerir</a>
+          </article>
+          <article class="mini" data-tarjeta="vestuario">
+            <svg class="dato__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6.5a2 2 0 1 0-2-2"/><path d="M12 6.5 3 14.5c-.6.5-.2 1.5.6 1.5h16.8c.8 0 1.2-1 .6-1.5z"/></svg>
+            <h3 class="mini__titulo">Vestuario</h3>
+            <p class="mini__texto">Una orientación para tu vestuario</p>
+            <button type="button" class="btn btn--linea btn--chico" data-modal="vestuario">Ver más</button>
+          </article>
+          <article class="mini" data-tarjeta="notas">
+            <svg class="dato__ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+            <h3 class="mini__titulo">Notas</h3>
+            <p class="mini__texto">Información adicional del evento</p>
+            <button type="button" class="btn btn--linea btn--chico" data-modal="notas">+ Info</button>
+          </article>
+          <article class="mini" data-tarjeta="sobres">
+            <svg class="dato__ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m3 8 9 6 9-6"/></svg>
+            <h3 class="mini__titulo">Lluvia de sobres</h3>
+            <p class="mini__texto">Un detalle, si así lo deseas</p>
+            <button type="button" class="btn btn--linea btn--chico" data-modal="sobres">Ver más</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Las demás secciones se agregan por etapas (RSVP, canciones, mensajes, QR, compartir) -->
 
     <footer class="pie">
       <p class="nombre nombre--pie" data-cfg="nombre">Salomé</p>
@@ -111,6 +206,18 @@
     <button type="button" class="visor__nav visor__nav--sig btn-circulo" data-visor-sig aria-label="Foto siguiente">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
     </button>
+  </dialog>
+
+  <!-- Ventana de información (vestuario, notas, sobres) -->
+  <dialog class="modal" id="modal" aria-labelledby="modal-titulo">
+    <div class="modal__caja">
+      <button type="button" class="modal__cerrar btn-circulo" data-cerrar aria-label="Cerrar">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <h3 class="titulo-seccion modal__titulo" id="modal-titulo"></h3>
+      <span class="linea-dorada" aria-hidden="true"></span>
+      <p class="modal__texto" data-modal-texto></p>
+    </div>
   </dialog>
 
   <!-- Botón flotante de música -->
