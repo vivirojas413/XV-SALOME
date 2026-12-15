@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="css/estilos.css">
 
   <script src="config.js"></script>
+  <script src="firebase-config.js"></script>
 </head>
 <body class="cerrada">
 
@@ -64,6 +65,19 @@
       <a class="desliza" href="#galeria" aria-label="Ver la invitación">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
       </a>
+    </section>
+
+    <!-- ============ INVITACIÓN PERSONAL (solo con ?i=CODIGO) ============ -->
+    <section class="seccion para-ti" id="para-ti" hidden aria-labelledby="titulo-para-ti">
+      <div class="contenedor">
+        <div class="tarjeta tarjeta--rosa revelar">
+          <p class="sobretitulo" id="titulo-para-ti">Esta invitación es para</p>
+          <p class="para-ti__nombre" data-pt-nombre></p>
+          <ul class="para-ti__lista" data-pt-integrantes></ul>
+          <div class="para-ti__cupos"><span data-pt-cupos>1</span></div>
+          <p class="para-ti__lbl" data-pt-cupos-lbl>cupos reservados</p>
+        </div>
+      </div>
     </section>
 
     <!-- ============ GALERÍA ============ -->
@@ -183,7 +197,97 @@
       </div>
     </section>
 
-    <!-- Las demás secciones se agregan por etapas (RSVP, canciones, mensajes, QR, compartir) -->
+    <!-- ============ CONFIRMACIÓN DE ASISTENCIA ============ -->
+    <section class="seccion seccion--rosa" id="rsvp" aria-labelledby="titulo-rsvp">
+      <div class="contenedor">
+        <div class="revelar encabezado">
+          <p class="sobretitulo">Confirma tu asistencia</p>
+          <h2 class="titulo-seccion" id="titulo-rsvp">¿Me acompañas?</h2>
+          <p class="ayuda">Tu respuesta nos ayuda a preparar todo con cariño.</p>
+        </div>
+
+        <form class="tarjeta formulario revelar" id="form-rsvp" novalidate>
+          <p class="aviso aviso--info" data-rsvp-previa hidden></p>
+          <label class="campo">
+            <span class="campo__lbl">Nombre completo</span>
+            <input name="nombre" type="text" autocomplete="name" maxlength="80" required>
+          </label>
+
+          <fieldset class="campo opciones">
+            <legend class="campo__lbl">¿Asistirás?</legend>
+            <label class="opcion"><input type="radio" name="asiste" value="si" required><span>Sí, asistiré</span></label>
+            <label class="opcion"><input type="radio" name="asiste" value="no"><span>No podré asistir</span></label>
+          </fieldset>
+
+          <div class="solo-si-asiste" data-si-asiste hidden>
+            <label class="campo">
+              <span class="campo__lbl">¿Cuántas personas asistirán en total, contándote a ti?</span>
+              <select name="personas" data-personas></select>
+            </label>
+            <div class="acompanantes" data-acompanantes></div>
+          </div>
+
+          <label class="campo">
+            <span class="campo__lbl">Observaciones <small>(opcional: alergias, restricciones, etc.)</small></span>
+            <textarea name="observaciones" rows="3" maxlength="500"></textarea>
+          </label>
+
+          <p class="aviso aviso--error" data-error role="alert" hidden></p>
+          <button type="submit" class="btn btn--oro btn--ancho">Confirmar mi asistencia</button>
+        </form>
+
+        <div class="tarjeta gracias" data-rsvp-gracias hidden tabindex="-1">
+          <svg class="gracias__ico" aria-hidden="true" viewBox="-40 -30 80 60"><use href="#mariposa" width="80" height="60" x="-40" y="-30"/></svg>
+          <h3 class="titulo-seccion" data-gracias-titulo></h3>
+          <p class="gracias__texto" data-gracias-texto></p>
+          <button type="button" class="btn btn--linea btn--mediano" data-modificar>Modificar mi respuesta</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ UNA CANCIÓN PARA LA QUINCEAÑERA ============ -->
+    <section class="seccion" id="canciones" aria-labelledby="titulo-canciones">
+      <div class="contenedor">
+        <div class="revelar encabezado">
+          <p class="sobretitulo">Dedicatoria musical</p>
+          <h2 class="titulo-seccion" id="titulo-canciones">Una canción para la quinceañera</h2>
+          <p class="ayuda">Sugiere una canción especial para que suene en la celebración y déjale unas palabras.</p>
+        </div>
+        <form class="tarjeta formulario revelar" id="form-cancion" novalidate>
+          <label class="campo"><span class="campo__lbl">Tu nombre</span><input name="nombre" type="text" autocomplete="name" maxlength="80" required></label>
+          <div class="campos-2">
+            <label class="campo"><span class="campo__lbl">Canción</span><input name="cancion" type="text" maxlength="120" required></label>
+            <label class="campo"><span class="campo__lbl">Artista</span><input name="artista" type="text" maxlength="120"></label>
+          </div>
+          <label class="campo"><span class="campo__lbl">Dedicatoria para Salomé <small>(opcional)</small></span><textarea name="dedicatoria" rows="3" maxlength="600"></textarea></label>
+          <p class="aviso aviso--error" data-error role="alert" hidden></p>
+          <p class="aviso aviso--ok" data-ok role="status" hidden></p>
+          <button type="submit" class="btn btn--oro btn--ancho">Enviar mi canción</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ UN RECUERDO PARA SIEMPRE ============ -->
+    <section class="seccion seccion--rosa" id="mensajes" aria-labelledby="titulo-mensajes">
+      <div class="contenedor">
+        <div class="revelar encabezado">
+          <p class="sobretitulo">Libro de mensajes</p>
+          <h2 class="titulo-seccion" id="titulo-mensajes">Un recuerdo para siempre</h2>
+          <p class="ayuda">Déjale a Salomé unas palabras que pueda guardar para siempre.</p>
+        </div>
+        <div class="libro revelar" data-libro hidden></div>
+        <form class="tarjeta formulario revelar" id="form-mensaje" novalidate>
+          <label class="campo"><span class="campo__lbl">Tu nombre</span><input name="nombre" type="text" autocomplete="name" maxlength="80" required></label>
+          <label class="campo"><span class="campo__lbl">Tu mensaje</span><textarea name="mensaje" rows="4" maxlength="600" required data-contador></textarea><small class="contador" data-contador-txt>0 / 600</small></label>
+          <p class="aviso aviso--error" data-error role="alert" hidden></p>
+          <p class="aviso aviso--ok" data-ok role="status" hidden></p>
+          <button type="submit" class="btn btn--oro btn--ancho">Dejar mi mensaje</button>
+          <p class="nota-pendiente">Los mensajes se publican aquí después de que la familia los revise.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Las demás secciones se agregan por etapas (QR de Instagram, compartir) -->
 
     <footer class="pie">
       <p class="nombre nombre--pie" data-cfg="nombre">Salomé</p>

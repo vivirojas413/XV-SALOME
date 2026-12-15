@@ -1,0 +1,117 @@
+rules_version = '2';
+
+// =====================================================================
+// Reglas de seguridad · Invitación XV Salomé
+// Principio: todo está bloqueado salvo lo que se permite expresamente.
+// - Invitados (sesión anónima invisible): solo crean sus respuestas y
+//   leen/modifican la propia; nunca ven datos de otros invitados.
+// - Familia (usuarios listados en la colección "admins"): acceso total.
+// =====================================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- utilidades ----------
+    function conSesion() { return request.auth != null; }
+    function esAdmin() {
+      return conSesion() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function texto(v, max) { return v is string && v.size() <= max; }
+    function textoReq(v, max) { return v is string && v.trim().size() > 0 && v.size() <= max; }
+    function soloCampos(permitidos) { return request.resource.data.keys().hasOnly(permitidos); }
+    function invitacion(codigo) { return get(/databases/$(database)/documents/invitados/$(codigo)); }
+    function esCodigo(id) {
+      return id.matches('^[A-Z2-9]{8}$') && exists(/databases/$(database)/documents/invitados/$(id));
+    }
+
+    // ---------- administradores (se crean a mano en la consola) ----------
+    match /admins/{uid} {
+      allow get: if conSesion() && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    // ---------- lista de invitados (la maneja la familia) ----------
+    // Un invitado con enlace personal puede leer SOLO su invitación (get), nunca listar.
+    match /invitados/{codigo} {
+      allow get: if esAdmin() || (conSesion() && codigo.matches('^[A-Z2-9]{8}$'));
+      allow list: if esAdmin();
+      allow create, update: if esAdmin()
+        && soloCampos(['nombre', 'integrantes', 'cupos', 'telefono', 'notas', 'creado', 'actualizado'])
+        && textoReq(request.resource.data.nombre, 120)
+        && request.resource.data.cupos is int
+        && request.resource.data.cupos >= 1 && request.resource.data.cupos <= 30
+        && (!('integrantes' in request.resource.data) || (request.resource.data.integrantes is list && request.resource.data.integrantes.size() <= 30));
+      allow delete: if esAdmin();
+    }
+
+    // ---------- confirmaciones de asistencia ----------
+    // id = código de invitación (enlace personal) o "n-" + nombre normalizado (enlace general)
+    function rsvpValida(id) {
+      let d = request.resource.data;
+      let maxPersonas = esCodigo(id) ? invitacion(id).data.cupos : 10;
+      return soloCampos(['nombre', 'asiste', 'personas', 'acompanantes', 'observaciones', 'codigo', 'uid', 'creado', 'actualizado'])
+        && textoReq(d.nombre, 80)
+        && d.asiste is bool
+        && d.personas is int
+        && (d.asiste ? (d.personas >= 1 && d.personas <= maxPersonas) : d.personas == 0)
+        && d.acompanantes is list && d.acompanantes.size() <= 29
+        && (d.acompanantes.size() == 0 || d.acompanantes.size() < d.personas)
+        && texto(d.observaciones, 500)
+        && d.uid == request.auth.uid
+        && d.actualizado == request.time
+        && ((esCodigo(id) && d.codigo == id) || (id.matches('^n-[a-z0-9-]{2,70}$') && d.codigo == null));
+    }
+
+    match /rsvp/{id} {
+      // Un invitado solo puede leer su propia respuesta (o la de su código de invitación).
+      // Leer un documento que no existe está permitido y no revela nada.
+      allow get: if esAdmin()
+        || (conSesion() && (resource == null || resource.data.uid == request.auth.uid || esCodigo(id)));
+      allow list: if esAdmin();
+
+      allow create: if conSesion() && rsvpValida(id) && request.resource.data.creado == request.time;
+
+      // Modificar: la familia, o el mismo invitado (mismo celular o mismo enlace personal).
+      allow update: if esAdmin()
+        || (conSesion()
+            && (resource.data.uid == request.auth.uid || esCodigo(id))
+            && rsvpValida(id)
+            && request.resource.data.creado == resource.data.creado);
+      allow delete: if esAdmin();
+    }
+
+    // ---------- canciones sugeridas ----------
+    match /canciones/{id} {
+      allow create: if conSesion()
+        && soloCampos(['nombre', 'cancion', 'artista', 'dedicatoria', 'uid', 'creado'])
+        && textoReq(request.resource.data.nombre, 80)
+        && textoReq(request.resource.data.cancion, 120)
+        && texto(request.resource.data.artista, 120)
+        && texto(request.resource.data.dedicatoria, 600)
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.creado == request.time;
+      allow read, update, delete: if esAdmin();
+    }
+
+    // ---------- libro de mensajes "Un recuerdo para siempre" ----------
+    // Los mensajes se publican en la invitación solo cuando la familia los aprueba.
+    match /mensajes/{id} {
+      allow create: if conSesion()
+        && soloCampos(['nombre', 'mensaje', 'aprobado', 'uid', 'creado'])
+        && textoReq(request.resource.data.nombre, 80)
+        && textoReq(request.resource.data.mensaje, 600)
+        && request.resource.data.aprobado == false
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.creado == request.time;
+      allow read: if esAdmin() || resource.data.aprobado == true;
+      allow update: if esAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['aprobado'])
+        && request.resource.data.aprobado is bool;
+      allow delete: if esAdmin();
+    }
+
+    // Cualquier otra ruta queda bloqueada.
+    match /{ruta=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -4,6 +4,7 @@ import { crearMusica } from './musica.js';
 import { fechaCorta } from './fecha.js';
 import { iniciarGaleria } from './galeria.js';
 import { iniciarEvento, iniciarFiesta, ocultarDependencias } from './evento.js';
+import { iniciarFormularios } from './formularios.js';
 
 const CFG = window.INVITACION;
 const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -88,4 +89,5 @@ aplicarConfiguracion();
 ocultarDependencias();
 iniciarEvento(CFG);
 iniciarFiesta(CFG);
+iniciarFormularios();
 const particulasPortada = iniciarParticulas(portada.querySelector('.particulas'));
