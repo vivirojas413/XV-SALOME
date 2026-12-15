@@ -1,8 +1,10 @@
 # Invitación digital · XV años de Salomé
 
-Página estática (HTML, CSS y JavaScript) para GitHub Pages, con Firebase para confirmaciones, canciones y mensajes.
+Página web interactiva para la celebración de los XV años de Salomé: portada con apertura en sobre, galería, datos del evento con cuenta regresiva, confirmación de asistencia, canciones, libro de mensajes, QR de Instagram y panel privado para la familia.
 
-- Datos del evento: se editan solo en `config.js`.
-- La guía completa de instalación y publicación estará en `GUIA.md` (etapa 7).
+- **Guía paso a paso** (Firebase, publicación, actualización de datos): [GUIA.md](GUIA.md)
+- **Único archivo a editar** para los datos del evento: [config.js](config.js)
+- **Reglas de seguridad** de la base de datos: [firestore.rules](firestore.rules)
+- **Panel de la familia**: `admin.html`
 
-Estado: en construcción por etapas.
+Tecnología: HTML, CSS y JavaScript sin compilación, GitHub Pages y Firebase (plan gratuito Spark: Firestore y Authentication).
