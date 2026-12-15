@@ -125,7 +125,7 @@ export function iniciarEvento(cfg) {
     caja.querySelector('[data-agendar-ics]').addEventListener('click', () => {
       const blob = new Blob([archivoICS(a)], { type: 'text/calendar;charset=utf-8' });
       const url = URL.createObjectURL(blob);
-      const l = Object.assign(document.createElement('a'), { href: url, download: `XV-${cfg.nombre}.ics` });
+      const l = Object.assign(document.createElement('a'), { href: url, download: `XV-${cfg.nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '')}.ics` });
       document.body.append(l); l.click(); l.remove();
       setTimeout(() => URL.revokeObjectURL(url), 2000);
     });

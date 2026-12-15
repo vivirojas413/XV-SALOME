@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel de la familia · XV Salomé</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="config.js"></script>
+  <script src="firebase-config.js"></script>
+</head>
+<body class="panel">
+
+  <!-- ============ INGRESO ============ -->
+  <main class="ingreso" id="ingreso" hidden>
+    <form class="tarjeta formulario ingreso__caja" id="form-ingreso" novalidate>
+      <p class="nombre nombre--panel" data-cfg="nombre">Salomé</p>
+      <h1 class="titulo-seccion">Panel de la familia</h1>
+      <label class="campo"><span class="campo__lbl">Correo</span><input type="email" name="correo" autocomplete="username" required></label>
+      <label class="campo"><span class="campo__lbl">Contraseña</span><input type="password" name="clave" autocomplete="current-password" required></label>
+      <p class="aviso aviso--error" data-error role="alert" hidden></p>
+      <p class="aviso aviso--ok" data-ok role="status" hidden></p>
+      <button type="submit" class="btn btn--oro btn--ancho">Ingresar</button>
+      <button type="button" class="enlace" data-olvide>Olvidé mi contraseña</button>
+    </form>
+  </main>
+
+  <!-- ============ PANEL ============ -->
+  <div class="app" id="app" hidden>
+    <header class="barra">
+      <div class="barra__marca"><span class="nombre nombre--barra" data-cfg="nombre">Salomé</span><span class="barra__sub">Panel de la familia</span></div>
+      <div class="barra__acciones">
+        <button type="button" class="btn btn--linea btn--chico" data-recargar>Actualizar</button>
+        <button type="button" class="btn btn--oro btn--chico" data-excel>Exportar Excel</button>
+        <button type="button" class="btn btn--linea btn--chico" data-salir>Salir</button>
+      </div>
+    </header>
+
+    <nav class="pestanas" role="tablist" aria-label="Secciones del panel">
+      <button role="tab" class="pestana" aria-selected="true" data-tab="resumen">Resumen</button>
+      <button role="tab" class="pestana" aria-selected="false" data-tab="confirmaciones">Confirmaciones</button>
+      <button role="tab" class="pestana" aria-selected="false" data-tab="invitados">Invitados</button>
+      <button role="tab" class="pestana" aria-selected="false" data-tab="canciones">Canciones</button>
+      <button role="tab" class="pestana" aria-selected="false" data-tab="mensajes">Mensajes</button>
+    </nav>
+
+    <p class="aviso aviso--error panel__error" data-panel-error role="alert" hidden></p>
+
+    <!-- Resumen -->
+    <section class="vista" data-vista="resumen" role="tabpanel">
+      <div class="kpi-principal">
+        <span class="kpi-principal__lbl">Total de asistentes confirmados</span>
+        <span class="kpi-principal__num" data-k="asistentes">0</span>
+        <span class="kpi-principal__det" data-k="asistentes-det"></span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><span class="kpi__num" data-k="si">0</span><span class="kpi__lbl">Respuestas «sí asistiré»</span></div>
+        <div class="kpi"><span class="kpi__num" data-k="acomp">0</span><span class="kpi__lbl">Acompañantes</span></div>
+        <div class="kpi"><span class="kpi__num" data-k="no">0</span><span class="kpi__lbl">No asistirán</span></div>
+        <div class="kpi"><span class="kpi__num" data-k="pend">0</span><span class="kpi__lbl">Invitaciones pendientes</span></div>
+        <div class="kpi"><span class="kpi__num" data-k="cupos">0</span><span class="kpi__lbl">Cupos asignados en la lista</span></div>
+        <div class="kpi"><span class="kpi__num" data-k="canciones">0</span><span class="kpi__lbl">Canciones sugeridas</span></div>
+        <div class="kpi"><span class="kpi__num" data-k="mensajes">0</span><span class="kpi__lbl">Mensajes por aprobar</span></div>
+      </div>
+      <div class="tarjeta controles">
+        <h2 class="controles__titulo">Controles de consistencia</h2>
+        <ul class="controles__lista" data-controles></ul>
+      </div>
+    </section>
+
+    <!-- Confirmaciones -->
+    <section class="vista" data-vista="confirmaciones" role="tabpanel" hidden>
+      <div class="herramientas">
+        <input type="search" class="buscar" placeholder="Buscar por nombre…" data-buscar="confirmaciones" aria-label="Buscar confirmaciones">
+        <div class="filtros" role="group" aria-label="Filtrar">
+          <button type="button" class="filtro" aria-pressed="true" data-filtro="todos">Todos</button>
+          <button type="button" class="filtro" aria-pressed="false" data-filtro="si">Asisten</button>
+          <button type="button" class="filtro" aria-pressed="false" data-filtro="no">No asisten</button>
+          <button type="button" class="filtro" aria-pressed="false" data-filtro="pendientes">Pendientes</button>
+        </div>
+        <button type="button" class="btn btn--linea btn--chico" data-csv="confirmaciones">CSV</button>
+      </div>
+      <div class="tabla-caja"><table class="tabla" data-tabla="confirmaciones"></table></div>
+    </section>
+
+    <!-- Invitados -->
+    <section class="vista" data-vista="invitados" role="tabpanel" hidden>
+      <div class="herramientas">
+        <input type="search" class="buscar" placeholder="Buscar por nombre…" data-buscar="invitados" aria-label="Buscar invitados">
+        <button type="button" class="btn btn--oro btn--chico" data-nuevo-invitado>Agregar invitación</button>
+        <label class="btn btn--linea btn--chico importar">Importar CSV<input type="file" accept=".csv,text/csv" data-importar hidden></label>
+        <button type="button" class="btn btn--linea btn--chico" data-csv="invitados">CSV</button>
+      </div>
+      <p class="ayuda-panel">Cada invitación tiene un enlace personal que muestra los nombres y los cupos de esa familia. Para importar: un archivo CSV con columnas <code>nombre;integrantes;cupos;telefono</code> (integrantes separados por coma).</p>
+      <div class="tabla-caja"><table class="tabla" data-tabla="invitados"></table></div>
+    </section>
+
+    <!-- Canciones -->
+    <section class="vista" data-vista="canciones" role="tabpanel" hidden>
+      <div class="herramientas">
+        <input type="search" class="buscar" placeholder="Buscar por invitado, canción o artista…" data-buscar="canciones" aria-label="Buscar canciones">
+        <button type="button" class="btn btn--linea btn--chico" data-csv="canciones">CSV</button>
+      </div>
+      <div class="tabla-caja"><table class="tabla" data-tabla="canciones"></table></div>
+    </section>
+
+    <!-- Mensajes -->
+    <section class="vista" data-vista="mensajes" role="tabpanel" hidden>
+      <div class="herramientas">
+        <input type="search" class="buscar" placeholder="Buscar…" data-buscar="mensajes" aria-label="Buscar mensajes">
+        <button type="button" class="btn btn--linea btn--chico" data-csv="mensajes">CSV</button>
+      </div>
+      <p class="ayuda-panel">Solo los mensajes aprobados aparecen en la invitación.</p>
+      <div class="tabla-caja"><table class="tabla" data-tabla="mensajes"></table></div>
+    </section>
+  </div>
+
+  <!-- Ventana de edición -->
+  <dialog class="modal modal--panel" id="editor" aria-labelledby="editor-titulo">
+    <form class="modal__caja formulario" method="dialog" data-editor-form novalidate>
+      <h2 class="titulo-seccion modal__titulo" id="editor-titulo"></h2>
+      <div class="editor__campos" data-editor-campos></div>
+      <p class="aviso aviso--error" data-error role="alert" hidden></p>
+      <div class="editor__botones">
+        <button type="button" class="btn btn--linea btn--mediano" data-cancelar>Cancelar</button>
+        <button type="submit" class="btn btn--oro btn--mediano" data-guardar>Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" data-toast role="status" hidden></div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
