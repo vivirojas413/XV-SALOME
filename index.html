@@ -66,13 +66,52 @@
       </a>
     </section>
 
-    <!-- Las demás secciones se agregan por etapas (galería, evento, RSVP, etc.) -->
+    <!-- ============ GALERÍA ============ -->
+    <section class="seccion galeria" id="galeria" aria-labelledby="titulo-galeria">
+      <div class="contenedor revelar">
+        <p class="sobretitulo">Galería</p>
+        <h2 class="titulo-seccion" id="titulo-galeria" data-cfg="tituloGaleria">De niña a quinceañera</h2>
+        <p class="ayuda">Desliza para ver más · toca una foto para ampliarla</p>
+      </div>
+      <div class="carrusel revelar" aria-roledescription="carrusel" aria-label="Fotografías de Salomé">
+        <div class="carrusel__pista" tabindex="0" data-pista></div>
+        <div class="carrusel__controles">
+          <button type="button" class="btn-circulo" data-anterior aria-label="Foto anterior">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <p class="carrusel__contador" aria-live="polite"><span data-actual>1</span> / <span data-total>0</span></p>
+          <button type="button" class="btn-circulo" data-siguiente aria-label="Foto siguiente">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="carrusel__progreso" aria-hidden="true"><span data-progreso></span></div>
+      </div>
+    </section>
+
+    <!-- Las demás secciones se agregan por etapas (evento, RSVP, etc.) -->
 
     <footer class="pie">
       <p class="nombre nombre--pie" data-cfg="nombre">Salomé</p>
       <p class="sobretitulo" data-cfg="celebracion">Mis XV años</p>
     </footer>
   </main>
+
+  <!-- Visor de fotos ampliadas -->
+  <dialog class="visor" id="visor" aria-label="Foto ampliada">
+    <button type="button" class="visor__cerrar btn-circulo" data-cerrar aria-label="Cerrar">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button type="button" class="visor__nav visor__nav--ant btn-circulo" data-visor-ant aria-label="Foto anterior">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+    <figure class="visor__figura">
+      <img alt="" data-visor-img>
+      <figcaption class="visor__pie" data-visor-pie></figcaption>
+    </figure>
+    <button type="button" class="visor__nav visor__nav--sig btn-circulo" data-visor-sig aria-label="Foto siguiente">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </dialog>
 
   <!-- Botón flotante de música -->
   <button type="button" class="musica-flotante" id="btn-musica" aria-pressed="false" aria-label="Activar música" hidden>

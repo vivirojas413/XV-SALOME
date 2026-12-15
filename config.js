@@ -57,6 +57,44 @@ window.INVITACION = {
      "musica/archivo.mp3" = un archivo propio con licencia libre. */
   musicaArchivo: null,
 
-  /* ---------- Galería (la completa la etapa 2) ---------- */
-  fotos: []
+  /* ---------- Galería "De niña a quinceañera" ----------
+     Nombres de las fotos que están en la carpeta /fotos (sin -md / -lg ni .webp).
+     El orden de esta lista es el orden del carrusel. Para quitar una foto,
+     borre su línea; para agregar una, vea la GUIA.md.
+     Trazabilidad foto web ↔ archivo original: fotos/INVENTARIO.csv */
+  tituloGaleria: "De niña a quinceañera",
+  fotos: [
+    "salome-01",
+    "salome-02",
+    "salome-03",
+    "salome-04",
+    "salome-05",
+    "salome-06",
+    "salome-07",
+    "salome-08",
+    "salome-09",
+    "salome-10",
+    "salome-11",
+    "salome-12",
+    "salome-13",
+    "salome-14",
+    "salome-15",
+    "salome-16",
+    "salome-17",
+    "salome-18",
+    "salome-19",
+    "salome-20",
+    "salome-21",
+    "salome-22",
+    "salome-23",
+    "salome-24",
+    "salome-25",
+    "salome-26",
+    "salome-27",
+    "salome-28",
+    "salome-29",
+    "salome-30",
+    "salome-31",
+    "salome-32"
+  ]
 };

@@ -2,6 +2,7 @@
 import { iniciarParticulas } from './particulas.js';
 import { crearMusica } from './musica.js';
 import { fechaCorta } from './fecha.js';
+import { iniciarGaleria } from './galeria.js';
 
 const CFG = window.INVITACION;
 const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -73,6 +74,7 @@ let seccionesIniciadas = false;
 function iniciarSecciones() {
   if (seccionesIniciadas) return;
   seccionesIniciadas = true;
+  iniciarGaleria(CFG.fotos);
   document.querySelectorAll('.particulas--suaves').forEach((c) => iniciarParticulas(c, { densidad: 0.6 }));
   const obs = new IntersectionObserver((entradas) => {
     entradas.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
