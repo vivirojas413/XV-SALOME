@@ -1,73 +1,133 @@
-// Galería: carrusel con deslizamiento táctil nativo (scroll-snap) y visor ampliado.
+// Galería tipo video: las fotos pasan solas con fundido y movimiento lento
+// (efecto Ken Burns). Tocar la foto la amplía; miniaturas para saltar a cualquiera.
 const RUTA = 'fotos/';
+const DURACION = 4800;                      // ms que dura cada foto en pantalla
+const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Recorridos de cámara que se alternan para que cada foto se mueva distinto
+const MOVIMIENTOS = [
+  { o: '50% 35%', dx0: '0%', dy0: '1%', dx1: '0%', dy1: '-2%' },
+  { o: '30% 50%', dx0: '-1.5%', dy0: '0%', dx1: '1.5%', dy1: '-1%' },
+  { o: '70% 45%', dx0: '1.5%', dy0: '-1%', dx1: '-1.5%', dy1: '1%' },
+  { o: '50% 60%', dx0: '0%', dy0: '-1.5%', dx1: '0%', dy1: '1.5%' }
+];
 
 export function iniciarGaleria(fotos) {
-  const pista = document.querySelector('[data-pista]');
   const seccion = document.getElementById('galeria');
-  if (!pista) return;
+  const escena = seccion?.querySelector('[data-escena]');
+  if (!escena) return;
   if (!fotos?.length) { seccion.hidden = true; return; }
 
   const total = fotos.length;
+  const pelicula = seccion.querySelector('.pelicula');
+  const capas = [...escena.querySelectorAll('[data-capa]')];
+  const brillo = escena.querySelector('.pelicula__brillo');
+  const barra = seccion.querySelector('[data-progreso]');
+  const btnPlay = seccion.querySelector('[data-play]');
+  const actualTxt = seccion.querySelector('[data-actual]');
   const alt = (i) => `Recuerdo de Salomé, foto ${i + 1} de ${total}`;
+  const src = (i, t = 'md') => `${RUTA}${fotos[i]}-${t}.webp`;
   seccion.querySelector('[data-total]').textContent = total;
 
-  // Diapositivas
-  const diapositivas = fotos.map((nombre, i) => {
+  // Cada capa tiene fondo difuminado + foto completa
+  capas.forEach((c) => {
+    const fondo = new Image(); fondo.className = 'pelicula__fondo'; fondo.alt = ''; fondo.decoding = 'async';
+    const img = new Image(); img.className = 'pelicula__img'; img.decoding = 'async';
+    c.append(fondo, img);
+  });
+
+  // Miniaturas
+  const caja = seccion.querySelector('[data-miniaturas]');
+  const minis = fotos.map((_, i) => {
     const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'foto';
-    b.setAttribute('aria-label', `${alt(i)}. Ampliar`);
-    const fondo = new Image(); fondo.className = 'foto__fondo'; fondo.alt = ''; fondo.loading = 'lazy'; fondo.decoding = 'async';
-    const img = new Image(); img.className = 'foto__img'; img.alt = alt(i); img.loading = i < 2 ? 'eager' : 'lazy'; img.decoding = 'async';
-    img.addEventListener('load', () => img.classList.add('cargada'));
-    fondo.src = img.src = `${RUTA}${nombre}-md.webp`;
-    b.append(fondo, img);
-    b.addEventListener('click', () => (b.classList.contains('activa') ? abrirVisor(i) : irA(i)));
-    pista.append(b);
+    b.type = 'button'; b.className = 'miniatura'; b.setAttribute('role', 'listitem');
+    b.setAttribute('aria-label', `Ver foto ${i + 1}`);
+    const im = new Image(); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = src(i);
+    b.append(im);
+    b.addEventListener('click', () => { mostrar(i); reiniciarTemporizador(); });
+    caja.append(b);
     return b;
   });
 
-  // Foto activa = la más cercana al centro de la pista
-  let actual = 0;
-  let objetivo = null;   // destino pendiente mientras el carrusel se desplaza
-  function marcarActiva() {
-    const centro = pista.scrollLeft + pista.clientWidth / 2;
-    let mejor = 0, dist = Infinity;
-    diapositivas.forEach((d, i) => {
-      const c = d.offsetLeft + d.offsetWidth / 2;
-      const dd = Math.abs(c - centro);
-      if (dd < dist) { dist = dd; mejor = i; }
-    });
-    if (mejor !== actual || !diapositivas[mejor].classList.contains('activa')) {
-      diapositivas[actual]?.classList.remove('activa');
-      actual = mejor;
-      diapositivas[actual].classList.add('activa');
-      if (actual === objetivo) objetivo = null;
-      seccion.querySelector('[data-actual]').textContent = actual + 1;
-      seccion.querySelector('[data-progreso]').style.width = `${((actual + 1) / total) * 100}%`;
-    }
-  }
-  let raf = 0;
-  pista.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(marcarActiva); }, { passive: true });
-  window.addEventListener('resize', marcarActiva);
-  pista.addEventListener('touchstart', () => { objetivo = null; }, { passive: true });
-  pista.addEventListener('scrollend', () => { objetivo = null; marcarActiva(); });
+  let actual = -1, capaVisible = 0, reproduciendo = !reducido, enPantalla = false, visorAbierto = false;
+  let timer = 0, inicio = 0, restante = DURACION, raf = 0, turno = 0;
 
-  function irA(i) {
-    const idx = (i + total) % total;
-    objetivo = idx;
-    const d = diapositivas[idx];
-    pista.scrollTo({ left: d.offsetLeft - (pista.clientWidth - d.offsetWidth) / 2 });
+  const precargar = (i) => { const im = new Image(); im.src = src((i + total) % total); };
+
+  function mostrar(i) {
+    i = (i + total) % total;
+    if (i === actual) return;
+    const siguiente = capas[1 - capaVisible];
+    const [fondo, img] = siguiente.querySelectorAll('img');
+    const m = MOVIMIENTOS[i % MOVIMIENTOS.length];
+    siguiente.style.setProperty('--origen', m.o);
+    for (const k of ['dx0', 'dy0', 'dx1', 'dy1']) siguiente.style.setProperty(`--${k}`, m[k]);
+    siguiente.style.setProperty('--dur', `${(DURACION + 1400) / 1000}s`);
+    img.alt = alt(i);
+    const token = ++turno;
+    const cambiar = () => {
+      if (token !== turno) return;          // llegó otra foto mientras esta cargaba
+      // Reinicia la animación de la nueva capa y hace el fundido cruzado
+      img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
+      siguiente.classList.add('activa');
+      capas[capaVisible].classList.remove('activa');
+      capaVisible = 1 - capaVisible;
+      if (!reducido) { brillo.classList.remove('cruza'); void brillo.offsetWidth; brillo.classList.add('cruza'); }
+    };
+    fondo.src = src(i); img.src = src(i);
+    if (img.complete) cambiar(); else img.onload = img.onerror = () => { img.onload = img.onerror = null; cambiar(); };
+    actual = i;
+    actualTxt.textContent = i + 1;
+    escena.setAttribute('aria-label', `${alt(i)}. Ampliar`);
+    minis.forEach((m2, k) => m2.setAttribute('aria-current', String(k === i)));
+    const mini = minis[i];
+    caja.scrollTo({ left: mini.offsetLeft - (caja.clientWidth - mini.offsetWidth) / 2, behavior: reducido ? 'auto' : 'smooth' });
+    precargar(i + 1);
   }
-  seccion.querySelector('[data-anterior]').addEventListener('click', () => irA((objetivo ?? actual) - 1));
-  seccion.querySelector('[data-siguiente]').addEventListener('click', () => irA((objetivo ?? actual) + 1));
-  pista.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); irA(actual - 1); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); irA(actual + 1); }
-    if (e.key === 'Enter') abrirVisor(actual);
+
+  /* ---------- reproducción automática ---------- */
+  const activo = () => reproduciendo && enPantalla && !visorAbierto && !document.hidden;
+  function pintarBarra() {
+    const transcurrido = activo() ? DURACION - restante + (performance.now() - inicio) : DURACION - restante;
+    barra.style.width = `${Math.min(100, (transcurrido / DURACION) * 100)}%`;
+    if (activo()) raf = requestAnimationFrame(pintarBarra);
+  }
+  function programar() {
+    clearTimeout(timer); cancelAnimationFrame(raf);
+    pelicula.classList.toggle('pausada', !activo());
+    if (!activo()) { pintarBarra(); return; }
+    inicio = performance.now();
+    timer = setTimeout(() => { restante = DURACION; mostrar(actual + 1); programar(); }, restante);
+    raf = requestAnimationFrame(pintarBarra);
+  }
+  function congelar() {
+    if (activo()) restante = Math.max(0, restante - (performance.now() - inicio));
+  }
+  function reiniciarTemporizador() { restante = DURACION; programar(); }
+  function cambiarEstado(fn) { congelar(); fn(); programar(); }
+
+  function pintarPlay() {
+    btnPlay.setAttribute('aria-pressed', String(reproduciendo));
+    btnPlay.setAttribute('aria-label', reproduciendo ? 'Pausar presentación' : 'Reproducir presentación');
+  }
+  btnPlay.addEventListener('click', () => { cambiarEstado(() => { reproduciendo = !reproduciendo; }); pintarPlay(); });
+  seccion.querySelector('[data-anterior]').addEventListener('click', () => { mostrar(actual - 1); reiniciarTemporizador(); });
+  seccion.querySelector('[data-siguiente]').addEventListener('click', () => { mostrar(actual + 1); reiniciarTemporizador(); });
+
+  new IntersectionObserver(([e]) => cambiarEstado(() => { enPantalla = e.isIntersecting; }), { threshold: 0.35 }).observe(escena);
+  document.addEventListener('visibilitychange', () => cambiarEstado(() => {}));
+
+  // Deslizar con el dedo sobre la escena
+  let x0 = null, deslizo = false;
+  escena.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; deslizo = false; }, { passive: true });
+  escena.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 45) { deslizo = true; mostrar(actual + (dx < 0 ? 1 : -1)); reiniciarTemporizador(); }
   });
+  escena.addEventListener('click', () => { if (!deslizo) abrirVisor(actual); deslizo = false; });
 
-  // ---------- Visor ----------
+  /* ---------- visor ampliado ---------- */
   const visor = document.getElementById('visor');
   const vImg = visor.querySelector('[data-visor-img]');
   const vPie = visor.querySelector('[data-visor-pie]');
@@ -76,21 +136,22 @@ export function iniciarGaleria(fotos) {
   function mostrarEnVisor(i) {
     vIdx = (i + total) % total;
     vImg.style.animation = 'none'; void vImg.offsetWidth; vImg.style.animation = '';
-    vImg.src = `${RUTA}${fotos[vIdx]}-lg.webp`;
-    vImg.alt = alt(vIdx);
+    vImg.src = src(vIdx, 'lg'); vImg.alt = alt(vIdx);
     vPie.textContent = `${vIdx + 1} / ${total}`;
-    // Precarga la siguiente
-    const sig = new Image(); sig.src = `${RUTA}${fotos[(vIdx + 1) % total]}-lg.webp`;
+    const sig = new Image(); sig.src = src((vIdx + 1) % total, 'lg');
   }
   function abrirVisor(i) {
+    cambiarEstado(() => { visorAbierto = true; });
     mostrarEnVisor(i);
     if (typeof visor.showModal === 'function') visor.showModal(); else visor.setAttribute('open', '');
     document.body.style.overflow = 'hidden';
   }
-  function cerrarVisor() {
-    if (visor.open) visor.close();
-  }
-  visor.addEventListener('close', () => { document.body.style.overflow = ''; irA(vIdx); });
+  const cerrarVisor = () => { if (visor.open) visor.close(); };
+  visor.addEventListener('close', () => {
+    document.body.style.overflow = '';
+    if (vIdx !== actual) { mostrar(vIdx); restante = DURACION; }
+    cambiarEstado(() => { visorAbierto = false; });
+  });
   visor.querySelector('[data-cerrar]').addEventListener('click', cerrarVisor);
   visor.querySelector('[data-visor-ant]').addEventListener('click', () => mostrarEnVisor(vIdx - 1));
   visor.querySelector('[data-visor-sig]').addEventListener('click', () => mostrarEnVisor(vIdx + 1));
@@ -99,14 +160,21 @@ export function iniciarGaleria(fotos) {
     if (e.key === 'ArrowLeft') mostrarEnVisor(vIdx - 1);
     if (e.key === 'ArrowRight') mostrarEnVisor(vIdx + 1);
   });
-  // Deslizar con el dedo dentro del visor
-  let x0 = null;
-  visor.addEventListener('touchstart', (e) => { if (e.touches.length === 1) x0 = e.touches[0].clientX; }, { passive: true });
+  let vx0 = null;
+  visor.addEventListener('touchstart', (e) => { if (e.touches.length === 1) vx0 = e.touches[0].clientX; }, { passive: true });
   visor.addEventListener('touchend', (e) => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (vx0 === null) return;
+    const dx = e.changedTouches[0].clientX - vx0; vx0 = null;
     if (Math.abs(dx) > 50) mostrarEnVisor(vIdx + (dx < 0 ? 1 : -1));
   });
 
-  requestAnimationFrame(marcarActiva);
+  // Teclado sobre la escena
+  escena.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); mostrar(actual - 1); reiniciarTemporizador(); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); mostrar(actual + 1); reiniciarTemporizador(); }
+  });
+
+  pintarPlay();
+  mostrar(0);
+  programar();
 }

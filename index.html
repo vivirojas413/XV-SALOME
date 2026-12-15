@@ -85,20 +85,32 @@
       <div class="contenedor revelar">
         <p class="sobretitulo">Galería</p>
         <h2 class="titulo-seccion" id="titulo-galeria" data-cfg="tituloGaleria">De niña a quinceañera</h2>
-        <p class="ayuda">Desliza para ver más · toca una foto para ampliarla</p>
+        <p class="ayuda">Las fotos pasan solas · toca para ampliar</p>
       </div>
-      <div class="carrusel revelar" aria-roledescription="carrusel" aria-label="Fotografías de Salomé">
-        <div class="carrusel__pista" tabindex="0" data-pista></div>
-        <div class="carrusel__controles">
+      <div class="pelicula revelar" aria-roledescription="presentación de fotos" aria-label="Fotografías de Salomé">
+        <button type="button" class="pelicula__escena" data-escena aria-label="Ampliar la foto actual">
+          <span class="pelicula__capa" data-capa></span>
+          <span class="pelicula__capa" data-capa></span>
+          <span class="pelicula__brillo" aria-hidden="true"></span>
+          <span class="pelicula__lupa" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4M11 8.5v5M8.5 11h5"/></svg>
+          </span>
+        </button>
+        <div class="pelicula__barra" aria-hidden="true"><span data-progreso></span></div>
+        <div class="pelicula__controles">
           <button type="button" class="btn-circulo" data-anterior aria-label="Foto anterior">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
           </button>
-          <p class="carrusel__contador" aria-live="polite"><span data-actual>1</span> / <span data-total>0</span></p>
+          <button type="button" class="btn-circulo btn-circulo--grande" data-play aria-label="Pausar presentación" aria-pressed="true">
+            <svg class="ico-pausa" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>
+            <svg class="ico-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          </button>
           <button type="button" class="btn-circulo" data-siguiente aria-label="Foto siguiente">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
           </button>
         </div>
-        <div class="carrusel__progreso" aria-hidden="true"><span data-progreso></span></div>
+        <p class="pelicula__contador" aria-live="polite"><span data-actual>1</span> / <span data-total>0</span></p>
+        <div class="miniaturas" data-miniaturas role="list" aria-label="Elegir foto"></div>
       </div>
     </section>
 
