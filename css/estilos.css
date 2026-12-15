@@ -571,3 +571,19 @@ button { font: inherit; }
 .hoja__texto { margin: 0; font-family: var(--f-titulo); font-style: italic; font-size: 1.15rem; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
 .hoja__firma { margin: .6rem 0 0; font-size: .78rem; font-weight: 600; color: var(--oro-texto); text-align: right; }
 .libro__mas { justify-self: center; }
+
+/* =====================================================================
+   INSTAGRAM (QR) · COMPARTIR · PIE
+   ===================================================================== */
+.qr { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.qr__caja { padding: 14px; background: #fff; border-radius: 20px; border: 1px solid var(--borde); box-shadow: 0 12px 30px rgba(91, 70, 54, .1); }
+.qr__canvas { width: 200px; height: 200px; image-rendering: pixelated; }
+.qr__usuario { margin: 0; font-weight: 600; font-size: 1.05rem; }
+.qr__hashtag, .pie__hashtag { margin: 0; font-family: var(--f-titulo); font-size: 1.6rem; color: var(--oro-oscuro); font-variant-numeric: lining-nums; }
+.botonera { display: flex; flex-direction: column; align-items: center; gap: .6rem; width: 100%; margin-top: .4rem; }
+.botonera .btn svg { width: 18px; height: 18px; }
+.compartir .contenedor { display: flex; flex-direction: column; align-items: center; gap: .8rem; }
+.compartir .aviso { margin-top: .6rem; }
+.pie__enlaces { display: flex; flex-direction: column; gap: .2rem; margin: 1.4rem 0 1rem; }
+.pie__enlaces a { color: var(--cacao); text-decoration: none; padding: .5rem; font-size: .9rem; }
+.pie__enlaces a:hover { color: var(--oro-texto); text-decoration: underline; }

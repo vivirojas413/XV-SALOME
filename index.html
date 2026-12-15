@@ -287,11 +287,56 @@
       </div>
     </section>
 
-    <!-- Las demás secciones se agregan por etapas (QR de Instagram, compartir) -->
+    <!-- ============ COMPARTE CONMIGO ESTE DÍA (INSTAGRAM) ============ -->
+    <section class="seccion" id="instagram" aria-labelledby="titulo-instagram">
+      <div class="contenedor">
+        <div class="revelar encabezado">
+          <p class="sobretitulo">Fotos y videos</p>
+          <h2 class="titulo-seccion" id="titulo-instagram">Comparte conmigo este día inolvidable</h2>
+          <p class="ayuda">Durante la celebración, toma fotos y videos y compártelos en Instagram etiquetándome y usando el hashtag oficial.</p>
+        </div>
+        <div class="tarjeta qr revelar">
+          <div class="qr__caja" data-qr-caja hidden>
+            <canvas class="qr__canvas" data-qr width="232" height="232" role="img" aria-label="Código QR que abre el Instagram de la celebración"></canvas>
+          </div>
+          <p class="qr__usuario" data-ig-usuario hidden></p>
+          <p class="qr__hashtag" data-hashtag></p>
+          <div class="botonera" data-ig-botones hidden>
+            <a class="btn btn--oro btn--mediano" data-ig-abrir target="_blank" rel="noopener">Abrir Instagram</a>
+            <button type="button" class="btn btn--linea btn--mediano" data-ig-copiar>Copiar enlace</button>
+            <button type="button" class="btn btn--linea btn--mediano" data-qr-descargar>Descargar QR</button>
+          </div>
+          <p class="nota-pendiente" data-ig-pendiente hidden>El código QR y el enlace de Instagram se publicarán aquí muy pronto.</p>
+          <p class="aviso aviso--ok" data-ig-ok role="status" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPARTIR LA INVITACIÓN ============ -->
+    <section class="seccion seccion--rosa compartir" id="compartir" aria-labelledby="titulo-compartir">
+      <div class="contenedor revelar">
+        <p class="sobretitulo">Comparte</p>
+        <h2 class="titulo-seccion" id="titulo-compartir">Comparte la invitación</h2>
+        <div class="botonera">
+          <a class="btn btn--oro btn--mediano" data-wa target="_blank" rel="noopener">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.4-.2z"/></svg>
+            WhatsApp</a>
+          <button type="button" class="btn btn--linea btn--mediano" data-copiar-invitacion>Copiar enlace</button>
+          <button type="button" class="btn btn--linea btn--mediano" data-compartir-nativo hidden>Más opciones…</button>
+        </div>
+        <p class="aviso aviso--ok" data-compartir-ok role="status" hidden></p>
+      </div>
+    </section>
 
     <footer class="pie">
       <p class="nombre nombre--pie" data-cfg="nombre">Salomé</p>
       <p class="sobretitulo" data-cfg="celebracion">Mis XV años</p>
+      <nav class="pie__enlaces" aria-label="Accesos rápidos">
+        <a href="#rsvp">Confirmar asistencia</a>
+        <a href="#canciones">Sugerir canción</a>
+        <a href="#evento">Agendar el evento</a>
+      </nav>
+      <p class="pie__hashtag" data-hashtag></p>
     </footer>
   </main>
 

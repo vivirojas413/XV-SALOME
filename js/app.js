@@ -5,6 +5,7 @@ import { fechaCorta } from './fecha.js';
 import { iniciarGaleria } from './galeria.js';
 import { iniciarEvento, iniciarFiesta, ocultarDependencias } from './evento.js';
 import { iniciarFormularios } from './formularios.js';
+import { iniciarInstagram, iniciarCompartir } from './compartir.js';
 
 const CFG = window.INVITACION;
 const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -90,4 +91,6 @@ ocultarDependencias();
 iniciarEvento(CFG);
 iniciarFiesta(CFG);
 iniciarFormularios();
+iniciarInstagram(CFG);
+iniciarCompartir(CFG);
 const particulasPortada = iniciarParticulas(portada.querySelector('.particulas'));
