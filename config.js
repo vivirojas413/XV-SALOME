@@ -55,7 +55,8 @@ window.INVITACION = {
     "✨ Con mucha alegría te invito a celebrar mis XV años. Abre tu invitación aquí y confirma tu asistencia:",
 
   /* ---------- Música ambiental ----------
-     null  = melodía de caja musical generada por la página (sin derechos de autor).
+     null  = "Vals de los deseos", pieza original generada por la página (sin derechos de autor),
+             con efectos sincronizados con la apertura del sobre.
      "musica/archivo.mp3" = un archivo propio con licencia libre. */
   musicaArchivo: null,
 

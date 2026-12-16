@@ -1,6 +1,8 @@
 // Punto de entrada de la invitación.
 import { iniciarParticulas } from './particulas.js';
-import { crearMusica } from './musica.js';
+import { crearMusica, ENTRADA } from './musica.js';
+import { lanzarBruma } from './magia.js';
+import { iniciarFarolitos } from './farolitos.js';
 import { fechaCorta } from './fecha.js';
 import { iniciarGaleria } from './galeria.js';
 import { iniciarEvento, iniciarFiesta, ocultarDependencias } from './evento.js';
@@ -46,14 +48,17 @@ let abierta = false;
 async function abrir(conMusica) {
   if (abierta) return;
   abierta = true;
-  if (conMusica && musica) { try { await musica.play(); } catch (e) { console.warn(e); } }
+  if (conMusica && musica) {
+    try { await musica.play({ entrada: !reducido }); } catch (e) { console.warn(e); }
+  }
 
+  const hero = document.getElementById('inicio');
   const mostrar = () => {
     invitacion.hidden = false;
-    invitacion.classList.add('entrando');
     document.body.classList.remove('cerrada');
     window.scrollTo(0, 0);
     iniciarSecciones();
+    hero.classList.add('encendida');
     if (musica) { btnMusica.hidden = false; pintarBotonMusica(); }
   };
 
@@ -63,9 +68,17 @@ async function abrir(conMusica) {
     setTimeout(() => portada.remove(), 400);
     return;
   }
+
+  // Secuencia cinematográfica (ver tiempos en css/estilos.css y ENTRADA en musica.js)
   portada.classList.add('abriendo');
-  setTimeout(() => { mostrar(); portada.classList.add('saliendo'); }, 2100);
-  setTimeout(() => { portada.remove(); particulasPortada.detener(); }, 3300);
+  let bruma = null;
+  setTimeout(() => {
+    const sobre = portada.querySelector('.sobre').getBoundingClientRect();
+    bruma = lanzarBruma(portada.querySelector('.magia__bruma'), { x: sobre.left + sobre.width / 2, y: sobre.top + sobre.height * 0.35 });
+  }, ENTRADA.bruma * 1000);
+  // Detrás del destello ya está la noche de farolitos; luego el destello se disuelve.
+  setTimeout(() => { mostrar(); portada.classList.add('saliendo'); particulasPortada.detener(); }, (ENTRADA.destello + 0.9) * 1000);
+  setTimeout(() => { bruma?.detener(); portada.remove(); }, (ENTRADA.destello + 2.1) * 1000);
 }
 
 document.querySelectorAll('[data-abrir]').forEach((b) =>
@@ -78,6 +91,7 @@ function iniciarSecciones() {
   if (seccionesIniciadas) return;
   seccionesIniciadas = true;
   iniciarGaleria(CFG.fotos);
+  iniciarFarolitos(document.querySelector('.cielo__farolitos'));
   document.querySelectorAll('.particulas--suaves').forEach((c) => iniciarParticulas(c, { densidad: 0.6 }));
   const obs = new IntersectionObserver((entradas) => {
     entradas.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });

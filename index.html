@@ -46,23 +46,34 @@
       </div>
     </div>
 
-    <!-- Sobre que se abre al entrar -->
-    <div class="sobre" aria-hidden="true">
-      <div class="sobre__solapa"></div>
-      <div class="sobre__sello"><span data-inicial>S</span></div>
+    <!-- Apertura mágica: sello, sobre que se abre, bruma y destello -->
+    <div class="magia" aria-hidden="true">
+      <canvas class="magia__bruma"></canvas>
+      <div class="sobre">
+        <div class="sobre__fondo"></div>
+        <div class="sobre__carta"><span data-inicial>S</span></div>
+        <div class="sobre__frente"></div>
+        <div class="sobre__solapa"></div>
+        <div class="sobre__sello"><span data-inicial>S</span></div>
+      </div>
+      <div class="magia__destello"></div>
     </div>
   </section>
 
   <!-- ============ INVITACIÓN ============ -->
   <main id="invitacion" class="invitacion" hidden>
 
-    <section class="seccion hero revelar" id="inicio">
-      <canvas class="particulas particulas--suaves" aria-hidden="true"></canvas>
-      <p class="sobretitulo" data-cfg="celebracion">Mis XV años</p>
-      <h2 class="nombre nombre--hero" data-cfg="nombre">Salomé</h2>
-      <span class="linea-dorada" aria-hidden="true"></span>
-      <p class="frase frase--hero" data-cfg="frasePortada"></p>
-      <a class="desliza" href="#galeria" aria-label="Ver la invitación">
+    <section class="seccion hero hero--noche" id="inicio">
+      <div class="cielo" aria-hidden="true">
+        <div class="cielo__luna"></div>
+        <canvas class="cielo__farolitos"></canvas>
+        <div class="cielo__horizonte"></div>
+      </div>
+      <p class="sobretitulo hero__aparece" data-cfg="celebracion">Mis XV años</p>
+      <h2 class="nombre nombre--hero nombre--oro" data-cfg="nombre">Salomé</h2>
+      <span class="linea-dorada hero__aparece" aria-hidden="true"></span>
+      <p class="frase frase--hero hero__aparece" data-cfg="frasePortada"></p>
+      <a class="desliza hero__aparece" href="#galeria" aria-label="Ver la invitación">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
       </a>
     </section>
