@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f6e4e1">
+  <meta name="theme-color" content="#24153a">
   <title>Mis XV años · Salomé</title>
   <meta name="description" content="Invitación a la celebración de los XV años de Salomé.">
   <meta property="og:title" content="Mis XV años · Salomé">
@@ -19,11 +19,13 @@
   <script src="config.js"></script>
   <script src="firebase-config.js"></script>
 </head>
-<body class="cerrada">
+<body class="cerrada tema-cuento">
 
   <!-- ============ PORTADA ============ -->
   <section id="portada" class="portada" aria-label="Portada de la invitación">
+    <canvas class="cielo__farolitos portada__farolitos" aria-hidden="true"></canvas>
     <canvas class="particulas" aria-hidden="true"></canvas>
+    <div class="glicinas" aria-hidden="true"></div>
     <div class="adornos" aria-hidden="true">
       <svg class="rama rama--sup" viewBox="0 0 220 140"><use href="#rama" width="220" height="140"/></svg>
       <svg class="rama rama--inf" viewBox="0 0 220 140"><use href="#rama" width="220" height="140"/></svg>
@@ -66,8 +68,13 @@
     <section class="seccion hero hero--noche" id="inicio">
       <div class="cielo" aria-hidden="true">
         <div class="cielo__luna"></div>
-        <canvas class="cielo__farolitos"></canvas>
         <div class="cielo__horizonte"></div>
+        <svg class="torre" viewBox="0 0 140 420" preserveAspectRatio="xMidYMax meet"><use href="#torre" width="140" height="420"/></svg>
+        <svg class="colina" viewBox="0 0 400 80" preserveAspectRatio="none"><path d="M0 46 C 60 20 110 30 160 40 C 220 52 260 18 320 26 C 360 31 385 40 400 36 L400 80 L0 80 Z"/></svg>
+        <canvas class="cielo__farolitos"></canvas>
+        <div class="glicinas"></div>
+        <svg class="rosas rosas--izq" viewBox="0 0 160 90"><use href="#ramo-rosas" width="160" height="90"/></svg>
+        <svg class="rosas rosas--der" viewBox="0 0 160 90"><use href="#ramo-rosas" width="160" height="90"/></svg>
       </div>
       <p class="sobretitulo hero__aparece" data-cfg="celebracion">Mis XV años</p>
       <h2 class="nombre nombre--hero nombre--oro" data-cfg="nombre">Salomé</h2>
@@ -403,6 +410,61 @@
     <defs>
       <symbol id="ico-musica" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
       <symbol id="ico-musica-off" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+      <!-- Ilustraciones de cuento (originales) -->
+      <linearGradient id="g-lila" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9d9ff"/><stop offset="1" stop-color="#a27ad8"/></linearGradient>
+      <linearGradient id="g-lila-osc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b48ee6"/><stop offset="1" stop-color="#6f45ad"/></linearGradient>
+      <radialGradient id="g-rosa" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#f3d2f2"/><stop offset=".6" stop-color="#b878d6"/><stop offset="1" stop-color="#7d3f9e"/></radialGradient>
+      <linearGradient id="g-oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3b0"/><stop offset=".5" stop-color="#d8b97f"/><stop offset="1" stop-color="#a47d43"/></linearGradient>
+      <radialGradient id="g-ventana" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#fff3c8"/><stop offset="1" stop-color="#f0a95a"/></radialGradient>
+      <symbol id="glicina" viewBox="0 0 40 130">
+        <path d="M20 0 C 22 30 18 70 20 118" stroke="#5b3d7a" stroke-width="1.2" fill="none"/>
+        <g fill="url(#g-lila)">
+          <ellipse cx="13" cy="12" rx="7" ry="5.5"/><ellipse cx="27" cy="16" rx="7" ry="5.5"/><ellipse cx="18" cy="22" rx="7" ry="5.5"/>
+          <ellipse cx="26" cy="30" rx="6.5" ry="5"/><ellipse cx="13" cy="33" rx="6.5" ry="5"/><ellipse cx="20" cy="42" rx="6.5" ry="5"/>
+          <ellipse cx="27" cy="51" rx="6" ry="4.6"/><ellipse cx="14" cy="55" rx="6" ry="4.6"/><ellipse cx="21" cy="64" rx="5.6" ry="4.3"/>
+          <ellipse cx="15" cy="74" rx="5" ry="4"/><ellipse cx="25" cy="77" rx="5" ry="4"/><ellipse cx="20" cy="87" rx="4.5" ry="3.6"/>
+          <ellipse cx="16" cy="96" rx="3.8" ry="3.2"/><ellipse cx="23" cy="103" rx="3.4" ry="2.8"/><ellipse cx="19" cy="111" rx="2.8" ry="2.4"/>
+        </g>
+        <g fill="#fff" opacity=".35"><circle cx="11" cy="10" r="1.6"/><circle cx="25" cy="28" r="1.4"/><circle cx="18" cy="40" r="1.4"/><circle cx="12" cy="53" r="1.2"/><circle cx="23" cy="75" r="1.1"/></g>
+      </symbol>
+      <symbol id="rosa" viewBox="-20 -20 40 40">
+        <g fill="#8a4fb0"><ellipse cx="0" cy="-11" rx="9" ry="7"/><ellipse cx="10.5" cy="-3.5" rx="9" ry="7" transform="rotate(72 10.5 -3.5)"/><ellipse cx="6.5" cy="9" rx="9" ry="7" transform="rotate(144 6.5 9)"/><ellipse cx="-6.5" cy="9" rx="9" ry="7" transform="rotate(216 -6.5 9)"/><ellipse cx="-10.5" cy="-3.5" rx="9" ry="7" transform="rotate(288 -10.5 -3.5)"/></g>
+        <g fill="url(#g-rosa)"><ellipse cx="5" cy="-7" rx="7.5" ry="6" transform="rotate(36 5 -7)"/><ellipse cx="8" cy="3" rx="7.5" ry="6" transform="rotate(108 8 3)"/><ellipse cx="0" cy="8" rx="7.5" ry="6" transform="rotate(180 0 8)"/><ellipse cx="-8" cy="3" rx="7.5" ry="6" transform="rotate(252 -8 3)"/><ellipse cx="-5" cy="-7" rx="7.5" ry="6" transform="rotate(324 -5 -7)"/></g>
+        <circle r="7" fill="#c58ee0"/>
+        <path d="M-3.5 1 C -4 -3 1 -4.5 3 -1.5 C 4.5 1 2 3.5 -0.5 2.5" fill="none" stroke="#6a2f8a" stroke-width="1.1" stroke-linecap="round"/>
+        <g fill="none" stroke="#f1d6f6" stroke-width=".8" opacity=".6"><path d="M-6 -10 C -2 -13 3 -13 6 -10"/><path d="M9 -2 C 11 2 10 6 7 8"/></g>
+      </symbol>
+      <symbol id="ramo-rosas" viewBox="0 0 160 90">
+        <g fill="#4f7a4a" opacity=".9">
+          <path d="M20 70 C 6 62 4 50 12 44 C 20 52 24 60 20 70 Z"/><path d="M70 60 C 66 44 74 36 84 36 C 84 48 80 56 70 60 Z"/>
+          <path d="M120 70 C 132 58 146 58 152 64 C 142 72 132 74 120 70 Z"/><path d="M96 78 C 92 66 98 58 108 56 C 108 68 104 74 96 78 Z"/>
+        </g>
+        <use href="#rosa" x="10" y="44" width="44" height="44"/>
+        <use href="#rosa" x="46" y="30" width="56" height="56"/>
+        <use href="#rosa" x="94" y="44" width="42" height="42"/>
+        <use href="#rosa" x="124" y="56" width="30" height="30"/>
+        <g fill="url(#g-lila)"><circle cx="40" cy="36" r="4"/><circle cx="104" cy="38" r="3.5"/><circle cx="140" cy="50" r="3"/><circle cx="28" cy="40" r="2.6"/></g>
+      </symbol>
+      <symbol id="torre" viewBox="0 0 140 420">
+        <g fill="#170d2a">
+          <path d="M44 420 L48 150 L92 150 L96 420 Z"/>
+          <path d="M34 150 L36 104 L104 104 L106 150 Z"/>
+          <path d="M28 106 C 46 90 58 50 70 4 C 82 50 94 90 112 106 Z"/>
+          <rect x="30" y="148" width="80" height="8" rx="2"/>
+        </g>
+        <path d="M70 4 L70 -4" stroke="#170d2a" stroke-width="2"/>
+        <g fill="url(#g-ventana)">
+          <path d="M60 140 L60 122 C 60 112 80 112 80 122 L80 140 Z"/>
+          <path d="M66 230 L66 218 C 66 212 74 212 74 218 L74 230 Z" opacity=".8"/>
+          <path d="M64 320 L64 308 C 64 302 72 302 72 308 L72 320 Z" opacity=".6"/>
+        </g>
+        <g stroke="#d8b97f" stroke-width=".8" opacity=".5"><path d="M70 122 L70 140 M60 131 L80 131"/></g>
+        <g fill="url(#g-lila-osc)" opacity=".85">
+          <circle cx="47" cy="170" r="4"/><circle cx="50" cy="182" r="3"/><circle cx="46" cy="196" r="3.5"/><circle cx="92" cy="240" r="4"/>
+          <circle cx="94" cy="254" r="3"/><circle cx="90" cy="268" r="3.4"/><circle cx="48" cy="300" r="3.6"/><circle cx="51" cy="314" r="3"/>
+          <circle cx="94" cy="350" r="4"/><circle cx="46" cy="380" r="4.2"/><circle cx="92" cy="392" r="3.4"/><circle cx="38" cy="112" r="3.2"/><circle cx="102" cy="114" r="3.2"/>
+        </g>
+      </symbol>
       <symbol id="mariposa" viewBox="-40 -30 80 60">
         <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
           <path d="M0 -2 C -10 -26 -36 -24 -32 -6 C -30 4 -16 6 -2 2 Z"/>

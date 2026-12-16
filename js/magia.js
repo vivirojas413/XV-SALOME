@@ -1,7 +1,7 @@
 // Bruma mágica de la apertura: nubes rosadas y champaña que salen del sobre,
 // con una lluvia de destellos dorados. Se dibuja en un <canvas> y se apaga sola.
 
-const COLORES_BRUMA = ['240,160,188', '214,128,172', '250,204,218', '255,226,204', '228,146,186'];
+const COLORES_BRUMA = ['178,120,232', '150,96,214', '214,170,248', '240,214,255', '196,140,236'];
 const COLORES_CHISPA = ['255,236,190', '232,210,166', '255,250,235', '216,185,127'];
 
 // Nubes pre-dibujadas (varios lóbulos con luz arriba y sombra abajo, como humo
@@ -25,7 +25,7 @@ function crearNubes() {
       lobulo(96 + Math.cos(ang) * d, 96 + Math.sin(ang) * d, 40 + Math.random() * 22, c, 0.75);
     }
     lobulo(96, 96, 60, c, 0.9);
-    lobulo(84, 78, 34, '255,240,246', 0.45);          // brillo
+    lobulo(84, 78, 34, '248,238,255', 0.45);          // brillo
     return lienzo;
   });
 }

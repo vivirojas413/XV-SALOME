@@ -714,3 +714,139 @@ button { font: inherit; }
 .pie__enlaces { display: flex; flex-direction: column; gap: .2rem; margin: 1.4rem 0 1rem; }
 .pie__enlaces a { color: var(--cacao); text-decoration: none; padding: .5rem; font-size: .9rem; }
 .pie__enlaces a:hover { color: var(--oro-texto); text-decoration: underline; }
+
+/* =====================================================================
+   TEMA "CUENTO DE FAROLITOS" (morado noche, lila, dorado y pergamino)
+   Se aplica con la clase .tema-cuento en <body> de index.html.
+   Las variables se redefinen: sobre el fondo oscuro el texto es claro,
+   y dentro de las tarjetas (pergamino) vuelve a ser oscuro.
+   ===================================================================== */
+.tema-cuento {
+  --noche: #1a0f2e;
+  --morado: #24153a;
+  --morado-medio: #2e1b4b;
+  --lila: #b896e8;
+  --lila-claro: #e6d8fb;
+  --perla: #24153a;           /* fondo general */
+  --rosa: #2e1b4b;            /* secciones alternas */
+  --rosa-intenso: #b896e8;
+  --cacao: #f5eefe;           /* texto principal sobre la noche */
+  --cacao-suave: #cdbde9;
+  --oro-texto: #e9cf98;       /* dorado legible sobre fondo oscuro */
+  --borde: rgba(216, 185, 127, .38);
+  --sombra-oro: 0 10px 28px rgba(216, 185, 127, .28);
+  background:
+    radial-gradient(1px 1px at 12% 18%, rgba(255,246,230,.7), transparent 60%),
+    radial-gradient(1px 1px at 68% 8%, rgba(255,246,230,.55), transparent 60%),
+    radial-gradient(1.4px 1.4px at 38% 62%, rgba(255,246,230,.5), transparent 60%),
+    radial-gradient(1px 1px at 86% 44%, rgba(255,246,230,.6), transparent 60%),
+    radial-gradient(1px 1px at 24% 86%, rgba(255,246,230,.45), transparent 60%),
+    var(--morado);
+  background-size: 320px 320px, 260px 260px, 380px 380px, 300px 300px, 340px 340px, auto;
+  color: var(--cacao);
+}
+/* Pergamino: tarjetas, ventanas y QR */
+.tema-cuento .tarjeta, .tema-cuento .mini, .tema-cuento .hoja, .tema-cuento .modal__caja, .tema-cuento .qr__caja {
+  --perla: #fffaf0;
+  --rosa: #f3e6c9;
+  --cacao: #3a2160;
+  --cacao-suave: #6a5590;
+  --oro-texto: #85622f;
+  --borde: #dcc595;
+  color: var(--cacao);
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.6), transparent 60%),
+    linear-gradient(180deg, #fbf3e1 0%, #f4e6c8 100%);
+  border: 1px solid #d8b97f;
+  box-shadow: inset 0 0 0 4px #fbf3e1, inset 0 0 0 5px rgba(184,146,90,.55), 0 18px 46px rgba(8, 3, 20, .45);
+}
+.tema-cuento .tarjeta--rosa { background: linear-gradient(180deg, #fbf3e1, #f1e2c2); }
+.tema-cuento .modal::backdrop { background: rgba(14, 7, 28, .7); }
+.tema-cuento .seccion--rosa {
+  background: linear-gradient(180deg, rgba(64, 38, 104, .55), rgba(46, 27, 75, .85) 50%, rgba(64, 38, 104, .55));
+}
+.tema-cuento .titulo-seccion { color: #fbf5ff; }
+.tema-cuento .tarjeta .titulo-seccion, .tema-cuento .modal .titulo-seccion { color: var(--cacao); }
+.tema-cuento .btn--linea { background: rgba(255, 255, 255, .05); border-color: var(--oro); color: var(--oro-texto); }
+.tema-cuento .btn--linea:hover { background: rgba(255, 255, 255, .12); }
+.tema-cuento :is(.tarjeta, .mini, .modal__caja) .btn--linea { background: rgba(255,255,255,.55); border-color: var(--oro-oscuro); }
+.tema-cuento .btn-circulo { background: rgba(36, 21, 58, .75); color: var(--oro-claro); border-color: var(--oro); }
+.tema-cuento .btn-circulo:hover { background: rgba(60, 36, 96, .9); }
+.tema-cuento .modal__caja .btn-circulo { background: #fffaf0; color: var(--oro-texto); }
+.tema-cuento .pelicula__escena { box-shadow: 0 0 0 1px rgba(216,185,127,.5), 0 24px 60px rgba(5, 2, 14, .6), 0 0 60px rgba(184, 150, 232, .18); }
+.tema-cuento .pelicula__lupa { background: rgba(36, 21, 58, .8); color: var(--oro-claro); }
+.tema-cuento .miniatura { background: var(--morado-medio); }
+.tema-cuento .cuenta__caja {
+  background: linear-gradient(180deg, rgba(74, 46, 120, .7), rgba(40, 24, 66, .85));
+  border-color: rgba(216, 185, 127, .55);
+  box-shadow: 0 0 24px rgba(184, 150, 232, .15);
+}
+.tema-cuento .cuenta__num { color: var(--oro-claro); }
+.tema-cuento .cuenta__mensaje--fiesta { color: var(--oro-claro); }
+.tema-cuento .qr__hashtag, .tema-cuento .pie__hashtag { color: var(--oro-claro); }
+.tema-cuento .qr .qr__hashtag { color: var(--oro-oscuro); }
+.tema-cuento .musica-flotante { background: rgba(36, 21, 58, .85); color: var(--oro-claro); border-color: var(--oro); box-shadow: 0 8px 22px rgba(0,0,0,.4), 0 0 18px rgba(216,185,127,.25); }
+.tema-cuento .pie { background: linear-gradient(180deg, var(--morado), var(--noche)); }
+.tema-cuento .pie__enlaces a { color: var(--cacao-suave); }
+.tema-cuento .pie__enlaces a:hover { color: var(--oro-claro); }
+.tema-cuento .ayuda { color: var(--cacao-suave); }
+.tema-cuento .frase { color: #f3ebff; }
+.tema-cuento .tarjeta .frase { color: var(--cacao); }
+.tema-cuento .desliza { color: var(--oro-claro); }
+
+/* Trenza dorada (reemplaza la línea dorada) */
+.tema-cuento .linea-dorada {
+  width: 132px; height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 14'%3E%3Cdefs%3E%3ClinearGradient id='o' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f8e7b8'/%3E%3Cstop offset='1' stop-color='%23b8925a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23o)' stroke='%23946f3a' stroke-width='.5'%3E%3Cellipse cx='12' cy='7' rx='7' ry='3.6' transform='rotate(-28 12 7)'/%3E%3Cellipse cx='24' cy='7' rx='7' ry='3.6' transform='rotate(28 24 7)'/%3E%3Cellipse cx='36' cy='7' rx='7' ry='3.6' transform='rotate(-28 36 7)'/%3E%3Cellipse cx='48' cy='7' rx='7' ry='3.6' transform='rotate(28 48 7)'/%3E%3Cellipse cx='60' cy='7' rx='7' ry='3.6' transform='rotate(-28 60 7)'/%3E%3Cellipse cx='72' cy='7' rx='7' ry='3.6' transform='rotate(28 72 7)'/%3E%3Cellipse cx='84' cy='7' rx='7' ry='3.6' transform='rotate(-28 84 7)'/%3E%3Cellipse cx='96' cy='7' rx='7' ry='3.6' transform='rotate(28 96 7)'/%3E%3Cellipse cx='108' cy='7' rx='7' ry='3.6' transform='rotate(-28 108 7)'/%3E%3Cellipse cx='120' cy='7' rx='7' ry='3.6' transform='rotate(28 120 7)'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+/* Glicinas colgantes (las crea js/app.js) */
+.glicinas { position: absolute; left: 0; right: 0; top: 0; height: 0; z-index: 1; pointer-events: none; }
+.glicinas svg { position: absolute; top: -6px; transform-origin: 50% 0; animation: mecer 7s ease-in-out infinite; filter: drop-shadow(0 4px 8px rgba(10, 4, 24, .5)); }
+@keyframes mecer { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+
+/* Portada en la noche */
+.tema-cuento .portada {
+  background: radial-gradient(120% 80% at 50% 30%, #6a4a9e 0%, #3d2468 42%, #1e1233 80%, #140b24 100%);
+}
+.portada__farolitos { opacity: .55; }
+.tema-cuento .portada .adornos { color: var(--lila); }
+.tema-cuento .portada .mariposa { color: var(--oro); }
+.tema-cuento .portada .fecha-corta { color: var(--cacao-suave); }
+.tema-cuento .portada .btn--linea { background: rgba(255,255,255,.06); }
+
+/* Sobre lila con filigrana dorada */
+.tema-cuento .sobre__fondo { background: linear-gradient(180deg, #7d5bb4, #6a4aa2); }
+.tema-cuento .sobre__frente {
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1.2px), rgba(232,206,150,.95) 50%, transparent calc(50% + 1.2px)) left top / 50% 54% no-repeat,
+    linear-gradient(to top left, transparent calc(50% - 1.2px), rgba(232,206,150,.95) 50%, transparent calc(50% + 1.2px)) right top / 50% 54% no-repeat,
+    radial-gradient(circle at 50% 120%, rgba(255,255,255,.25), transparent 60%),
+    linear-gradient(180deg, #b597e2, #9373cc);
+  box-shadow: inset 0 0 0 2px rgba(216,185,127,.95), inset 0 0 0 7px rgba(255,240,255,.12), inset 0 0 0 8px rgba(216,185,127,.6);
+}
+.tema-cuento .sobre__solapa {
+  background:
+    linear-gradient(to bottom right, transparent calc(50% - 1.4px), rgba(232,206,150,.95) 50%, transparent calc(50% + 1.4px)) left top / 50% 100% no-repeat,
+    linear-gradient(to bottom left, transparent calc(50% - 1.4px), rgba(232,206,150,.95) 50%, transparent calc(50% + 1.4px)) right top / 50% 100% no-repeat,
+    linear-gradient(180deg, #c2a8ea, #9f80d6);
+}
+.tema-cuento .sobre__carta { background: linear-gradient(180deg, #fbf3e1, #f1e2c2); }
+.tema-cuento .magia::before { background: radial-gradient(85% 60% at 50% 48%, #8f6fc4 0%, #563489 38%, #2a1748 72%, #120a20 100%); }
+.tema-cuento .magia__destello { background: radial-gradient(circle at 50% 45%, #fffdfa 0%, #f6efff 35%, #e2d2fa 70%, #c9b2ef 100%); }
+
+/* Inicio: noche morada con torre, colina, glicinas y rosas */
+.tema-cuento .hero--noche {
+  background: linear-gradient(180deg, #110a20 0%, #1c1134 26%, #33205a 50%, #533786 68%, #3b2566 84%, var(--morado) 100%);
+}
+.tema-cuento .cielo__horizonte { background: radial-gradient(60% 55% at 50% 100%, rgba(226, 180, 240, .35), transparent 70%); bottom: 10%; }
+.torre { position: absolute; left: max(-10px, 4vw); bottom: 7%; height: min(52%, 460px); width: auto; opacity: .95; filter: drop-shadow(0 0 30px rgba(184,150,232,.25)); }
+.colina { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 16%; fill: #170d2a; }
+.rosas { position: absolute; bottom: 2%; width: min(42vw, 230px); filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); }
+.rosas--izq { left: -14px; }
+.rosas--der { right: -14px; transform: scaleX(-1); }
+.tema-cuento .hero--noche .sobretitulo { color: var(--oro-claro); }
+@media (min-width: 900px) { .torre { left: 10vw; } }
+@media (max-width: 600px) { .torre { left: -34px; height: 36%; bottom: 8%; opacity: .75; } }

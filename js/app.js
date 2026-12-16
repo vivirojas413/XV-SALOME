@@ -77,7 +77,7 @@ async function abrir(conMusica) {
     bruma = lanzarBruma(portada.querySelector('.magia__bruma'), { x: sobre.left + sobre.width / 2, y: sobre.top + sobre.height * 0.35 });
   }, ENTRADA.bruma * 1000);
   // Detrás del destello ya está la noche de farolitos; luego el destello se disuelve.
-  setTimeout(() => { mostrar(); portada.classList.add('saliendo'); particulasPortada.detener(); }, (ENTRADA.destello + 0.9) * 1000);
+  setTimeout(() => { mostrar(); portada.classList.add('saliendo'); particulasPortada.detener(); farolitosPortada.detener(); }, (ENTRADA.destello + 0.9) * 1000);
   setTimeout(() => { bruma?.detener(); portada.remove(); }, (ENTRADA.destello + 2.1) * 1000);
 }
 
@@ -91,12 +91,27 @@ function iniciarSecciones() {
   if (seccionesIniciadas) return;
   seccionesIniciadas = true;
   iniciarGaleria(CFG.fotos);
-  iniciarFarolitos(document.querySelector('.cielo__farolitos'));
+  iniciarFarolitos(document.querySelector('#inicio .cielo__farolitos'));
   document.querySelectorAll('.particulas--suaves').forEach((c) => iniciarParticulas(c, { densidad: 0.6 }));
   const obs = new IntersectionObserver((entradas) => {
     entradas.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
   }, { threshold: 0.15 });
   document.querySelectorAll('.revelar').forEach((el) => obs.observe(el));
+}
+
+/* ---------- Glicinas colgantes (adorno) ---------- */
+function colgarGlicinas() {
+  document.querySelectorAll('.glicinas').forEach((cont) => {
+    const n = window.innerWidth > 900 ? 13 : 8;
+    let html = '';
+    for (let i = 0; i < n; i++) {
+      const centro = Math.abs(i - (n - 1) / 2) / ((n - 1) / 2);   // 0 al centro, 1 en los bordes
+      const alto = Math.round(50 + centro * 90 + Math.random() * 30);
+      const izq = (i / (n - 1)) * 100;
+      html += `<svg viewBox="0 0 40 130" style="left:calc(${izq.toFixed(1)}% - ${alto * 0.15}px);width:${Math.round(alto * 0.31)}px;height:${alto}px;animation-delay:${(-Math.random() * 7).toFixed(2)}s"><use href="#glicina" width="40" height="130"/></svg>`;
+    }
+    cont.innerHTML = html;
+  });
 }
 
 /* ---------- Inicio ---------- */
@@ -108,3 +123,5 @@ iniciarFormularios();
 iniciarInstagram(CFG);
 iniciarCompartir(CFG);
 const particulasPortada = iniciarParticulas(portada.querySelector('.particulas'));
+const farolitosPortada = iniciarFarolitos(portada.querySelector('.portada__farolitos'), { densidad: 0.5 });
+colgarGlicinas();

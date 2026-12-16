@@ -35,7 +35,7 @@ function crearFarolito() {
   return c;
 }
 
-export function iniciarFarolitos(canvas) {
+export function iniciarFarolitos(canvas, { densidad = 1 } = {}) {
   const ctx = canvas.getContext('2d');
   const sprite = crearFarolito();
   let ancho = 0, alto = 0, farolitos = [], estrellas = [], raf = 0, activo = true, visible = true, anterior = 0;
@@ -63,7 +63,7 @@ export function iniciarFarolitos(canvas) {
     canvas.width = Math.round(ancho * dpr);
     canvas.height = Math.round(alto * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(46, Math.max(18, (ancho * alto) / 14000)));
+    const n = Math.round(Math.min(46, Math.max(18, (ancho * alto) / 14000)) * densidad);
     farolitos = Array.from({ length: n }, () => nuevoFarolito(true)).sort((a, b) => a.tam - b.tam);
     estrellas = Array.from({ length: Math.round(n * 1.8) }, () => ({
       x: Math.random() * ancho, y: Math.random() * alto * 0.55,
@@ -123,4 +123,5 @@ export function iniciarFarolitos(canvas) {
   });
   document.addEventListener('visibilitychange', () => { visible = !document.hidden; visible ? arrancar() : parar(); });
   new IntersectionObserver(([e]) => { activo = e.isIntersecting; activo ? arrancar() : parar(); }).observe(canvas);
+  return { detener() { activo = false; parar(); } };
 }
