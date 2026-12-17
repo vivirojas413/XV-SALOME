@@ -26,7 +26,7 @@ window.INVITACION = {
     anio: 2027,        // sábado 16 de enero de 2027
     hora: "21:00",     // 9:00 p. m.
     duracionHoras: 6,  // se usa para el botón "Agendar"
-    lugar: null,       // nombre del sitio (salón, finca...). Si es null y hay dirección, se muestra solo la dirección
+    lugar: "Salón Saraluz",
     direccion: "Calle 8 # 23-67, Alameda",
     ciudad: "Cali",
     mapaUrl: "https://maps.app.goo.gl/LYRCbyihZ3aH9oy4A"  // enlace de Google Maps enviado por la familia
