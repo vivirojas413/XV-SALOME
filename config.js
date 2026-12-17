@@ -28,7 +28,7 @@ window.INVITACION = {
     duracionHoras: 6,  // se usa para el botón "Agendar"
     lugar: null,       // nombre del sitio (salón, finca...). Si es null y hay dirección, se muestra solo la dirección
     direccion: "Calle 8 # 23-67, Alameda",
-    ciudad: null,
+    ciudad: "Cali",
     mapaUrl: "https://maps.app.goo.gl/LYRCbyihZ3aH9oy4A"  // enlace de Google Maps enviado por la familia
   },
 
