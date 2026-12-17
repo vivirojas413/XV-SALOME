@@ -24,7 +24,8 @@ window.INVITACION = {
     dia: 16,
     mes: 1,            // 1 = enero
     anio: 2027,        // sábado 16 de enero de 2027
-    hora: "21:00",     // 9:00 p. m.
+    hora: "20:00",     // 8:00 p. m.
+    presentacion: "22:00", // hora de la presentación de la quinceañera (null = no mostrar)
     duracionHoras: 6,  // se usa para el botón "Agendar"
     lugar: "Salón Saraluz",
     direccion: "Calle 8 # 23-67, Alameda",
@@ -55,7 +56,7 @@ window.INVITACION = {
 
   /* ---------- Redes ---------- */
   instagram: {
-    usuario: null,     // sin @, ej: "salome.xv"
+    usuario: "saloo.br", // sin @
     url: null          // opcional: si es null se arma con el usuario
   },
   hashtag: "#Los15DeSalome",

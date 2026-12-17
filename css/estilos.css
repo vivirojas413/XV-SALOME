@@ -882,3 +882,4 @@ button { font: inherit; }
 .video__marco { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .video__cancion { margin: 1.2rem 0 0; font-family: var(--f-nombre); font-size: clamp(2rem, 9vw, 2.6rem); line-height: 1.2; color: var(--oro-claro); }
 .video__artista { margin: .2rem 0 0; font-size: .8rem; color: var(--cacao-suave); }
+.dato__hora-pres { font-weight: 600; white-space: nowrap; }

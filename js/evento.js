@@ -22,7 +22,11 @@ const fmtUTC = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''
 function datosAgenda(cfg, inicio) {
   const fin = new Date(inicio.getTime() + (cfg.evento.duracionHoras || 5) * 3600e3);
   const ubic = [cfg.evento.lugar, cfg.evento.direccion, cfg.evento.ciudad].filter(Boolean).join(', ');
-  return { titulo: `${cfg.celebracion} · ${cfg.nombre}`, inicio, fin, ubic, detalle: cfg.urlInvitacion ? `Invitación: ${cfg.urlInvitacion}` : '' };
+  const detalle = [
+    cfg.evento.presentacion ? `Presentación de la quinceañera: ${horaLegible(cfg.evento.presentacion)}` : '',
+    cfg.urlInvitacion ? `Invitación: ${cfg.urlInvitacion}` : ''
+  ].filter(Boolean).join('\n');
+  return { titulo: `${cfg.celebracion} · ${cfg.nombre}`, inicio, fin, ubic, detalle };
 }
 function urlGoogle(a) {
   const p = new URLSearchParams({ action: 'TEMPLATE', text: a.titulo, dates: `${fmtUTC(a.inicio)}/${fmtUTC(a.fin)}`, details: a.detalle, location: a.ubic, ctz: 'America/Bogota' });
@@ -104,6 +108,13 @@ export function iniciarEvento(cfg) {
 
   raiz.querySelector('[data-ev-fecha]').textContent = anioOk ? fechaLarga(ev) : `${fechaLarga(ev)} · año por confirmar`;
   texto(raiz.querySelector('[data-ev-hora]'), horaOk ? horaLegible(ev.hora) : null, 'Hora por confirmar');
+  const pres = raiz.querySelector('[data-ev-presentacion]');
+  if (typeof ev.presentacion === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(ev.presentacion)) {
+    pres.innerHTML = '';
+    const b = document.createElement('strong'); b.className = 'dato__hora-pres'; b.textContent = horaLegible(ev.presentacion);
+    pres.append('Presentación de la quinceañera', document.createElement('br'), b);
+    pres.hidden = false;
+  }
   const hayLugar = texto(raiz.querySelector('[data-ev-lugar]'), ev.lugar);
   const hayDir = texto(raiz.querySelector('[data-ev-direccion]'), [ev.direccion, ev.ciudad].filter(Boolean).join(', ') || null);
   // Sin nombre de sitio pero con dirección: se muestra solo la dirección
