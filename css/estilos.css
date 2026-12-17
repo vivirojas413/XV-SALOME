@@ -859,3 +859,26 @@ button { font: inherit; }
 .anfitriones__rol { margin: 0 0 .2rem; font-size: .68rem; letter-spacing: .3em; text-transform: uppercase; font-weight: 600; color: var(--oro-texto); }
 .anfitriones__nombre { margin: 0; font-family: var(--f-nombre); font-size: clamp(1.9rem, 8vw, 2.5rem); line-height: 1.2; color: var(--cacao); }
 .anfitriones__frase { margin: .4rem auto 0; max-width: 26ch; font-family: var(--f-titulo); font-style: italic; font-size: 1.25rem; line-height: 1.4; color: var(--cacao); }
+
+/* La canción de mis XV (video oficial) */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.video {
+  position: relative; width: 100%; max-width: 560px; margin: 0 auto; aspect-ratio: 16 / 9;
+  border-radius: 18px; overflow: hidden; background: #120a20;
+  box-shadow: 0 0 0 1px rgba(216,185,127,.6), 0 0 0 6px rgba(216,185,127,.12), 0 22px 50px rgba(5,2,14,.55), 0 0 50px rgba(184,150,232,.2);
+}
+.video__portada { position: absolute; inset: 0; padding: 0; border: 0; cursor: pointer; background: none; }
+.video__portada img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.05) brightness(.85); }
+.video__portada::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, transparent 30%, rgba(20,10,36,.55)); }
+.video__play {
+  position: absolute; left: 50%; top: 50%; z-index: 1; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff;
+  background: linear-gradient(180deg, var(--oro), var(--oro-oscuro));
+  box-shadow: 0 0 0 6px rgba(255,236,200,.25), 0 10px 26px rgba(0,0,0,.45);
+  animation: pulso-play 2.4s ease-in-out infinite;
+}
+.video__play svg { width: 30px; height: 30px; fill: currentColor; margin-left: 4px; }
+@keyframes pulso-play { 0%, 100% { box-shadow: 0 0 0 6px rgba(255,236,200,.25), 0 10px 26px rgba(0,0,0,.45); } 50% { box-shadow: 0 0 0 14px rgba(255,236,200,.08), 0 10px 26px rgba(0,0,0,.45); } }
+.video__marco { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video__cancion { margin: 1.2rem 0 0; font-family: var(--f-nombre); font-size: clamp(2rem, 9vw, 2.6rem); line-height: 1.2; color: var(--oro-claro); }
+.video__artista { margin: .2rem 0 0; font-size: .8rem; color: var(--cacao-suave); }

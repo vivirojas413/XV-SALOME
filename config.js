@@ -71,6 +71,18 @@ window.INVITACION = {
      "musica/archivo.mp3" = un archivo propio con licencia libre. */
   musicaArchivo: null,
 
+  /* ---------- La canción de mis XV (video oficial de YouTube) ----------
+     Se muestra como tarjeta con el video visible: el invitado le da play.
+     Se usa el video OFICIAL publicado por el dueño de los derechos (aquí,
+     DisneyMusicLAVEVO), por eso puede insertarse. youtubeId: null = ocultar. */
+  cancionEspecial: {
+    titulo: "La canción de mis XV",
+    texto: "Una canción que me acompaña en este sueño",
+    cancion: "Veo en ti la luz",
+    artista: "Chayanne y Danna Paola · de la película Enredados (Disney)",
+    youtubeId: "fZSZMp32XaA"
+  },
+
   /* ---------- Galería "De niña a quinceañera" ----------
      Nombres de las fotos que están en la carpeta /fotos (sin -md / -lg ni .webp).
      El orden de esta lista es el orden del carrusel. Para quitar una foto,

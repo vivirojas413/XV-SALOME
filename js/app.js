@@ -99,6 +99,35 @@ function iniciarSecciones() {
   document.querySelectorAll('.revelar').forEach((el) => obs.observe(el));
 }
 
+/* ---------- La canción de mis XV: video oficial de YouTube ----------
+   Primero se muestra solo la miniatura; el reproductor de YouTube se carga
+   cuando el invitado toca play (más liviano y sin cookies hasta ese momento).
+   Al reproducirlo se pausa la música de fondo para que no suenen las dos. */
+function iniciarCancionXV() {
+  const c = CFG.cancionEspecial;
+  const id = c?.youtubeId;
+  if (!id || !/^[\w-]{11}$/.test(id)) return;
+  const sec = document.getElementById('cancion-xv');
+  sec.querySelector('[data-cx-titulo]').textContent = c.titulo || '';
+  sec.querySelector('[data-cx-texto]').textContent = c.texto || '';
+  sec.querySelector('[data-cx-cancion]').textContent = c.cancion || '';
+  sec.querySelector('[data-cx-artista]').textContent = c.artista || '';
+  sec.querySelector('[data-cx-miniatura]').src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  const btn = sec.querySelector('[data-cx-play]');
+  btn.setAttribute('aria-label', `Reproducir ${c.cancion || 'la canción'}`);
+  btn.addEventListener('click', () => {
+    if (musica?.sonando) { musica.pause(); pintarBotonMusica(); }
+    const f = document.createElement('iframe');
+    f.className = 'video__marco';
+    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+    f.title = c.cancion || 'Video';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    btn.replaceWith(f);
+  });
+  sec.hidden = false;
+}
+
 /* ---------- Glicinas colgantes (adorno) ---------- */
 function colgarGlicinas() {
   document.querySelectorAll('.glicinas').forEach((cont) => {
@@ -118,6 +147,7 @@ function colgarGlicinas() {
 aplicarConfiguracion();
 ocultarDependencias();
 iniciarAnfitriones(CFG);
+iniciarCancionXV();
 iniciarEvento(CFG);
 iniciarFiesta(CFG);
 iniciarFormularios();
