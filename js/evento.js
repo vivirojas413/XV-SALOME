@@ -104,8 +104,18 @@ export function iniciarEvento(cfg) {
 
   raiz.querySelector('[data-ev-fecha]').textContent = anioOk ? fechaLarga(ev) : `${fechaLarga(ev)} · año por confirmar`;
   texto(raiz.querySelector('[data-ev-hora]'), horaOk ? horaLegible(ev.hora) : null, 'Hora por confirmar');
-  texto(raiz.querySelector('[data-ev-lugar]'), ev.lugar);
+  const hayLugar = texto(raiz.querySelector('[data-ev-lugar]'), ev.lugar);
   const hayDir = texto(raiz.querySelector('[data-ev-direccion]'), [ev.direccion, ev.ciudad].filter(Boolean).join(', ') || null);
+  // Sin nombre de sitio pero con dirección: se muestra solo la dirección
+  // (el botón "Confirmar asistencia" pasa a ese bloque).
+  if (!hayLugar && hayDir) {
+    const bloque = raiz.querySelector('[data-dato-lugar]');
+    const confirmar = bloque.querySelector('[data-requiere="rsvp"]');
+    const dirBloque = raiz.querySelector('[data-ev-direccion]').closest('.dato');
+    if (confirmar) dirBloque.append(confirmar);
+    bloque.nextElementSibling?.classList.contains('separador') && bloque.nextElementSibling.remove();
+    bloque.remove();
+  }
 
   // Cómo llegar
   const llegar = raiz.querySelector('[data-como-llegar]');
@@ -132,6 +142,28 @@ export function iniciarEvento(cfg) {
   }
 
   iniciarCuenta(cfg);
+}
+
+/* ---------- Quiénes invitan ---------- */
+export function iniciarAnfitriones(cfg) {
+  const a = cfg.anfitriones;
+  const grupos = (a?.grupos || []).filter((g) => g?.nombres?.some((n) => typeof n === 'string' && n.trim()));
+  if (!grupos.length) return;
+  const sec = document.getElementById('anfitriones');
+  sec.querySelector('[data-anf-titulo]').textContent = a.titulo || '';
+  sec.querySelector('[data-anf-frase]').textContent = a.frase || '';
+  const cont = sec.querySelector('[data-anf-grupos]');
+  for (const g of grupos) {
+    const div = document.createElement('div');
+    div.className = 'anfitriones__grupo';
+    const rol = document.createElement('p'); rol.className = 'anfitriones__rol'; rol.textContent = g.rol || '';
+    div.append(rol);
+    g.nombres.filter((n) => typeof n === 'string' && n.trim()).forEach((n) => {
+      const p = document.createElement('p'); p.className = 'anfitriones__nombre'; p.textContent = n; div.append(p);
+    });
+    cont.append(div);
+  }
+  sec.hidden = false;
 }
 
 /* ---------- Tarjetas de la fiesta + ventana de información ---------- */

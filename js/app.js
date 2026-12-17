@@ -5,7 +5,7 @@ import { lanzarBruma } from './magia.js';
 import { iniciarFarolitos } from './farolitos.js';
 import { fechaCorta } from './fecha.js';
 import { iniciarGaleria } from './galeria.js';
-import { iniciarEvento, iniciarFiesta, ocultarDependencias } from './evento.js';
+import { iniciarEvento, iniciarFiesta, iniciarAnfitriones, ocultarDependencias } from './evento.js';
 import { iniciarFormularios } from './formularios.js';
 import { iniciarInstagram, iniciarCompartir } from './compartir.js';
 
@@ -117,6 +117,7 @@ function colgarGlicinas() {
 /* ---------- Inicio ---------- */
 aplicarConfiguracion();
 ocultarDependencias();
+iniciarAnfitriones(CFG);
 iniciarEvento(CFG);
 iniciarFiesta(CFG);
 iniciarFormularios();

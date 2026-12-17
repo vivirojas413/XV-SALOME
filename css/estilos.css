@@ -850,3 +850,12 @@ button { font: inherit; }
 .tema-cuento .hero--noche .sobretitulo { color: var(--oro-claro); }
 @media (min-width: 900px) { .torre { left: 10vw; } }
 @media (max-width: 600px) { .torre { left: -34px; height: 36%; bottom: 8%; opacity: .75; } }
+
+/* Quiénes invitan */
+.anfitriones { padding-top: 3.5rem; padding-bottom: 2rem; }
+.anfitriones__tarjeta { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 2.6rem 1.4rem; }
+.anfitriones__grupos { display: flex; flex-direction: column; gap: 1.4rem; }
+.anfitriones__grupo { display: flex; flex-direction: column; gap: .15rem; }
+.anfitriones__rol { margin: 0 0 .2rem; font-size: .68rem; letter-spacing: .3em; text-transform: uppercase; font-weight: 600; color: var(--oro-texto); }
+.anfitriones__nombre { margin: 0; font-family: var(--f-nombre); font-size: clamp(1.9rem, 8vw, 2.5rem); line-height: 1.2; color: var(--cacao); }
+.anfitriones__frase { margin: .4rem auto 0; max-width: 26ch; font-family: var(--f-titulo); font-style: italic; font-size: 1.25rem; line-height: 1.4; color: var(--cacao); }

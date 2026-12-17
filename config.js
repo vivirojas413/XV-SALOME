@@ -21,15 +21,26 @@ window.INVITACION = {
      anio: número, por ejemplo 2027        (null = por confirmar)
      hora: "HH:MM" en formato 24 h, ej "19:30" (null = por confirmar) */
   evento: {
-    dia: 15,
+    dia: 16,
     mes: 1,            // 1 = enero
-    anio: null,
-    hora: null,
+    anio: 2027,        // sábado 16 de enero de 2027
+    hora: "21:00",     // 9:00 p. m.
     duracionHoras: 6,  // se usa para el botón "Agendar"
-    lugar: null,       // ej: "Salón de eventos ..."
-    direccion: null,   // ej: "Calle 00 # 00-00, Ciudad"
+    lugar: null,       // nombre del sitio (salón, finca...). Si es null y hay dirección, se muestra solo la dirección
+    direccion: "Calle 8 # 23-67, Alameda",
     ciudad: null,
-    mapaUrl: null      // opcional: enlace de Google Maps; si es null se busca la dirección
+    mapaUrl: "https://maps.app.goo.gl/LYRCbyihZ3aH9oy4A"  // enlace de Google Maps enviado por la familia
+  },
+
+  /* ---------- Quiénes invitan ----------
+     Cada grupo: rol (ej. "Mi madre") y lista de nombres. Dejar grupos: [] para ocultar la sección. */
+  anfitriones: {
+    titulo: "Con el amor de mi familia",
+    grupos: [
+      { rol: "Mi madre", nombres: ["Leidy Jhoana Barco Rojas"] },
+      { rol: "Mis abuelos", nombres: ["Pedro Pablo Barco", "Ruby Stella Rojas"] }
+    ],
+    frase: "tienen el honor de invitarte a celebrar mis XV años"
   },
 
   /* ---------- Fiesta: tarjetas informativas ----------

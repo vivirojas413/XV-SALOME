@@ -85,6 +85,18 @@
       </a>
     </section>
 
+    <!-- ============ QUIÉNES INVITAN ============ -->
+    <section class="seccion anfitriones" id="anfitriones" aria-labelledby="titulo-anfitriones" hidden>
+      <div class="contenedor">
+        <div class="tarjeta anfitriones__tarjeta revelar">
+          <p class="sobretitulo" id="titulo-anfitriones" data-anf-titulo></p>
+          <span class="linea-dorada" aria-hidden="true"></span>
+          <div class="anfitriones__grupos" data-anf-grupos></div>
+          <p class="anfitriones__frase" data-anf-frase></p>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ INVITACIÓN PERSONAL (solo con ?i=CODIGO) ============ -->
     <section class="seccion para-ti" id="para-ti" hidden aria-labelledby="titulo-para-ti">
       <div class="contenedor">
@@ -158,7 +170,7 @@
 
           <span class="separador" aria-hidden="true"></span>
 
-          <div class="dato">
+          <div class="dato" data-dato-lugar>
             <svg class="dato__ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-4 6 4v11M10 20v-5h4v5"/></svg>
             <h3 class="dato__titulo">Lugar</h3>
             <p class="dato__valor" data-ev-lugar></p>
