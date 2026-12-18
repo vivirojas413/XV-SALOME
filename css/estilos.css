@@ -886,3 +886,34 @@ button { font: inherit; }
 /* Si queda una tarjeta sola en la última fila (2 columnas), se centra */
 @media (max-width: 699px) { .tarjetas > .mini:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - .45rem); } }
 @media (min-width: 700px) { .tarjetas:has(> .mini:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Mensaje de la quinceañera: pergamino con rollos dorados */
+.mensaje-xv { padding-top: 3.5rem; padding-bottom: 1rem; }
+.pergamino { position: relative; max-width: 420px; margin: 0 auto; padding: 0 10px; }
+.pergamino__hoja {
+  position: relative; padding: 2.6rem 1.8rem 2.2rem; text-align: center;
+  color: #3a2160;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255,255,255,.65), transparent 60%),
+    radial-gradient(90% 60% at 50% 100%, rgba(214,180,120,.25), transparent 70%),
+    linear-gradient(180deg, #fbf3e1, #f1e1bf);
+  box-shadow: inset 0 0 0 6px #fbf3e1, inset 0 0 0 7px rgba(184,146,90,.6), inset 0 0 40px rgba(184,146,90,.25), 0 20px 50px rgba(8,3,20,.5);
+}
+.pergamino__rollo {
+  position: relative; z-index: 2; display: block; height: 22px; margin: 0 -10px; border-radius: 11px;
+  background: linear-gradient(180deg, #f6e9cc 0%, #e3cc9e 45%, #c9a86c 100%);
+  box-shadow: 0 4px 10px rgba(8,3,20,.45), inset 0 0 0 1px rgba(150,112,58,.6);
+}
+.pergamino__rollo::before, .pergamino__rollo::after {
+  content: ""; position: absolute; top: -3px; width: 16px; height: 28px; border-radius: 5px;
+  background: linear-gradient(90deg, #a47d43, #f1d9a6 50%, #a47d43);
+}
+.pergamino__rollo::before { left: -12px; }
+.pergamino__rollo::after { right: -12px; }
+.pergamino__rollo--sup { margin-bottom: -6px; }
+.pergamino__rollo--inf { margin-top: -6px; }
+.pergamino__flor { width: 120px; margin: -1rem auto .6rem; }
+.pergamino__texto { margin: 0; font-family: var(--f-titulo); font-style: italic; font-size: clamp(1.25rem, 5.2vw, 1.5rem); line-height: 1.55; color: #3a2160; }
+.pergamino__firma { margin: 1rem 0 0; font-family: var(--f-nombre); font-size: 2.4rem; line-height: 1; color: var(--oro-oscuro); }
+.pergamino.revelar { transform: translateY(28px) scaleY(.85); transform-origin: top center; }
+.pergamino.revelar.visible { transform: none; }

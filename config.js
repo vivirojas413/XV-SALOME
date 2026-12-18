@@ -33,6 +33,10 @@ window.INVITACION = {
     mapaUrl: "https://maps.app.goo.gl/LYRCbyihZ3aH9oy4A"  // enlace de Google Maps enviado por la familia
   },
 
+  /* ---------- Mensaje de la quinceañera (pergamino) · null = ocultar ---------- */
+  mensajeQuinceanera:
+    "Con la bendición de Dios y el amor de mi familia, dejo atrás mi infancia para dar paso a una nueva etapa llena de sueños e ilusiones, y comenzar un nuevo capítulo en esta hermosa historia.",
+
   /* ---------- Quiénes invitan ----------
      Cada grupo: rol (ej. "Mi madre") y lista de nombres. Dejar grupos: [] para ocultar la sección. */
   anfitriones: {

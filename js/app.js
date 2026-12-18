@@ -147,6 +147,10 @@ function colgarGlicinas() {
 aplicarConfiguracion();
 ocultarDependencias();
 iniciarAnfitriones(CFG);
+if (typeof CFG.mensajeQuinceanera === 'string' && CFG.mensajeQuinceanera.trim()) {
+  document.querySelector('[data-mensaje-xv]').textContent = CFG.mensajeQuinceanera;
+  document.getElementById('mensaje-xv').hidden = false;
+}
 iniciarCancionXV();
 iniciarEvento(CFG);
 iniciarFiesta(CFG);
