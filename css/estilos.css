@@ -883,3 +883,6 @@ button { font: inherit; }
 .video__cancion { margin: 1.2rem 0 0; font-family: var(--f-nombre); font-size: clamp(2rem, 9vw, 2.6rem); line-height: 1.2; color: var(--oro-claro); }
 .video__artista { margin: .2rem 0 0; font-size: .8rem; color: var(--cacao-suave); }
 .dato__hora-pres { font-weight: 600; white-space: nowrap; }
+/* Si queda una tarjeta sola en la última fila (2 columnas), se centra */
+@media (max-width: 699px) { .tarjetas > .mini:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - .45rem); } }
+@media (min-width: 700px) { .tarjetas:has(> .mini:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

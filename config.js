@@ -48,7 +48,7 @@ window.INVITACION = {
      null  = la tarjeta se muestra con "Información por confirmar"
      false = la tarjeta no se muestra */
   vestuario: "Los colores lila y negro están reservados para la quinceañera. Te agradecemos no usarlos.",
-  notas: null,         // ej: "Llegada 30 minutos antes. Parqueadero disponible."
+  notas: false,        // false = tarjeta oculta
   lluviaDeSobres: {
     mostrar: true,
     texto: "El mejor regalo es tu compañía. Si deseas tener un detalle conmigo, habrá una caja para sobres el día de la celebración."
@@ -81,7 +81,7 @@ window.INVITACION = {
     texto: "Una canción que me acompaña en este sueño",
     cancion: "Veo en ti la luz",
     artista: "Chayanne y Danna Paola · de la película Enredados (Disney)",
-    youtubeId: "fZSZMp32XaA"
+    youtubeId: null      // oculto a pedido de la familia; video oficial: "fZSZMp32XaA"
   },
 
   /* ---------- Galería "De niña a quinceañera" ----------
