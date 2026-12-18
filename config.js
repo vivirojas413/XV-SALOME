@@ -47,7 +47,7 @@ window.INVITACION = {
   /* ---------- Fiesta: tarjetas informativas ----------
      null  = la tarjeta se muestra con "Información por confirmar"
      false = la tarjeta no se muestra */
-  vestuario: null,     // ej: "Formal. Te sugerimos evitar el color rosa, reservado para la quinceañera."
+  vestuario: "Los colores lila y negro están reservados para la quinceañera. Te agradecemos no usarlos.",
   notas: null,         // ej: "Llegada 30 minutos antes. Parqueadero disponible."
   lluviaDeSobres: {
     mostrar: true,
